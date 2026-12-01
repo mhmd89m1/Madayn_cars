@@ -1004,6 +1004,16 @@
         setTimeout(() => toast.remove(), 300);
       }, 3000);
     }
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxYZaBO4CbvOuguqq5b13jVnUCzLYYuC6T4Y_NViKkMrjuhORAHZbIBmr3D-wm-Fo5Gpg/exec';
+
+async function sendToGoogleSheet(payload) {
+  await fetch(GOOGLE_SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+}
   </script>
 </body>
 </html>
