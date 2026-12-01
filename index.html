@@ -1,757 +1,670 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>استمارة حركة السيارة رقم 38/52</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Font Cairo -->
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- QRCode.js Library -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            50: '#f0f7ff',
-                            100: '#e0effe',
-                            500: '#0284c7',
-                            600: '#0369a1',
-                            700: '#075985',
-                            800: '#0c4a6e',
-                            900: '#0f172a',
-                        }
-                    },
-                    fontFamily: {
-                        cairo: ['Cairo', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            font-family: 'Cairo', sans-serif;
-            background-color: #f8fafc;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>استمارة حركة السيارة رقم 38/52</title>
 
-        /* الطباعة على ورقة A4 */
-        @media print {
-            .no-print {
-                display: none !important;
+  <!-- Arabic Google Font (Cairo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#144c6b',
+              teal: '#1b5d82',
+              accent: '#f7c52d',
+              accentHover: '#eab518',
+              green: '#109d58',
+              bg: '#f5f7fa',
             }
-            .print-only {
-                display: block !important;
-            }
-            body {
-                background: #ffffff !important;
-                color: #000000 !important;
-                padding: 0 !important;
-                margin: 0 !important;
-            }
-            .card-shadow {
-                box-shadow: none !important;
-                border: 1px solid #e2e8f0 !important;
-            }
-            .page-break {
-                page-break-inside: avoid;
-            }
+          }
         }
-    </style>
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      box-sizing: border-box;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    *, *::before, *::after {
+      box-sizing: inherit;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f5f7fa;
+      color: #1e293b;
+      overflow-x: hidden;
+      width: 100%;
+      max-width: 100vw;
+      font-size: clamp(0.84rem, 0.14vw + 0.8rem, 0.92rem);
+    }
+
+    .header-pattern {
+      background: linear-gradient(135deg, #216b94 0%, #164f70 100%);
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+        linear-gradient(135deg, #216b94 0%, #164f70 100%);
+      background-size: 18px 18px, 100% 100%;
+    }
+
+    input[type="date"],
+    input[type="time"],
+    input[type="text"],
+    select,
+    textarea {
+      min-height: 44px;
+      max-width: 100%;
+    }
+
+    input[type="date"],
+    input[type="time"] {
+      direction: ltr;
+      text-align: right;
+    }
+
+    .custom-scrollbar {
+      -webkit-overflow-scrolling: touch;
+      max-width: 100%;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 8px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 8px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    @media (max-width: 640px) {
+      .header-title-responsive {
+        font-size: clamp(1.05rem, 4vw, 1.25rem);
+      }
+      .kpi-value-responsive {
+        font-size: clamp(1rem, 3.8vw, 1.2rem);
+      }
+      .touch-action-btn {
+        min-height: 42px;
+      }
+      .records-table-responsive th,
+      .records-table-responsive td {
+        padding: 0.6rem 0.7rem;
+        white-space: nowrap;
+      }
+    }
+
+    @media (min-width: 641px) and (max-width: 1024px) {
+      .tablet-container {
+        max-width: 96vw;
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+      }
+      .tablet-form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+      .tablet-span-full {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (min-width: 1025px) {
+      .desktop-container {
+        max-width: 82rem;
+      }
+    }
+
+    @media print {
+      body {
+        background-color: #ffffff !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .header-pattern {
+        background: #216b94 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .card-shadow {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+      .main-grid {
+        display: block !important;
+      }
+      .records-card-print {
+        margin-top: 20px !important;
+        page-break-inside: avoid;
+      }
+      .footer-print {
+        display: flex !important;
+        margin-top: 18px !important;
+        padding-top: 10px !important;
+        border-top: 1px solid #cbd5e1 !important;
+        color: #ffffff !important;
+      }
+      .footer-print .footer-banner {
+        background: #216b94 !important;
+        color: #ffffff !important;
+        border-color: #216b94 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+      }
+      th, td {
+        border: 1px solid #cbd5e1 !important;
+        padding: 8px !important;
+      }
+    }
+  </style>
 </head>
-<body class="text-slate-800 min-h-screen pb-12 flex flex-col">
+<body class="min-h-screen flex flex-col">
 
-    <!-- Header Banner -->
-    <header class="bg-gradient-to-r from-brand-900 via-brand-800 to-brand-700 text-white shadow-lg relative overflow-hidden">
-        <div class="absolute inset-0 bg-white/5 opacity-30 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 relative z-10 flex flex-col md:flex-row justify-between items-center gap-6">
-            <div class="flex items-center gap-4 text-center md:text-right">
-                <div class="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center backdrop-blur-md border border-white/20 shadow-inner flex-shrink-0">
-                    <i class="fa-solid fa-car-side text-3xl text-amber-400"></i>
-                </div>
-                <div>
-                    <h1 class="text-2xl sm:text-3xl font-black tracking-tight">استمارة حركة السيارة</h1>
-                    <p class="text-sky-200 text-sm mt-1 flex items-center justify-center md:justify-start gap-2 flex-wrap">
-                        <span>رقم المركبة المخصصة:</span>
-                        <span class="font-bold text-slate-900 bg-amber-400 px-2.5 py-0.5 rounded-lg text-sm shadow-sm inline-block font-mono">38/52</span>
-                    </p>
-                </div>
-            </div>
-            
-            <!-- Quick Actions -->
-            <div class="flex items-center gap-3 flex-wrap justify-center no-print">
-                <button onclick="openQRModal()" class="bg-amber-400 hover:bg-amber-500 text-slate-900 px-4 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 shadow-sm">
-                    <i class="fa-solid fa-qrcode text-base"></i>
-                    باركود الاستمارة (QR)
-                </button>
-                <button onclick="window.print()" class="bg-white/10 hover:bg-white/20 text-white border border-white/25 px-4 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 shadow-sm backdrop-blur-md">
-                    <i class="fa-solid fa-print text-amber-400"></i>
-                    طباعة الاستمارة
-                </button>
-                <button onclick="exportToCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 shadow-sm">
-                    <i class="fa-solid fa-file-excel"></i>
-                    تصدير البيانات
-                </button>
-            </div>
-        </div>
-    </header>
+  <!-- Toast Notifications Container -->
+  <div id="toastContainer" class="fixed top-5 left-5 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
 
-    <main class="max-w-6xl mx-auto px-4 sm:px-6 mt-8 w-full flex-grow space-y-8">
+  <!-- Top Header -->
+  <header class="header-pattern text-white shadow-md">
+    <div class="w-full max-w-7xl desktop-container tablet-container mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-5">
+      <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
 
-        <!-- Stats Overview Card -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 no-print">
-            <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-4 transition hover:shadow-md">
-                <div class="w-12 h-12 rounded-xl bg-sky-50 text-brand-600 flex items-center justify-center text-xl flex-shrink-0">
-                    <i class="fa-solid fa-route"></i>
-                </div>
-                <div>
-                    <p class="text-xs text-slate-500 font-semibold">إجمالي الرحلات المسجلة</p>
-                    <h3 class="text-2xl font-black text-slate-800 mt-0.5" id="stat-trip-count">0</h3>
-                </div>
+        <!-- Title and Vehicle Badge -->
+        <div class="flex items-start sm:items-center gap-3 sm:gap-4 w-full md:w-auto justify-start min-w-0">
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0 shadow-inner">
+            <i class="fa-solid fa-car-side text-brand-accent text-xl sm:text-2xl"></i>
+          </div>
+          <div class="min-w-0 flex-1">
+            <h1 class="header-title-responsive text-xl sm:text-2xl lg:text-[1.65rem] font-extrabold tracking-tight text-white">
+              استمارة حركة السيارة
+            </h1>
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-1.5 mt-1 text-xs sm:text-sm text-slate-200">
+              <span class="shrink-0">رقم المركبة المخصصة:</span>
+              <span class="bg-brand-accent text-slate-900 font-extrabold px-2.5 py-0.5 rounded-full text-xs shadow-sm shrink-0">
+                38/52
+              </span>
+              <span class="text-white/40 select-none hidden sm:inline">|</span>
+              <span class="text-xs sm:text-sm font-bold text-slate-100 tracking-tight">
+                مدينة عبري الصناعية - مدائن
+              </span>
             </div>
-
-            <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-4 transition hover:shadow-md">
-                <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl flex-shrink-0">
-                    <i class="fa-solid fa-user-check"></i>
-                </div>
-                <div>
-                    <p class="text-xs text-slate-500 font-semibold">آخر سائق للمركبة</p>
-                    <h3 class="text-base font-bold text-slate-800 truncate max-w-[160px] mt-0.5" id="stat-last-driver">لا يوجد</h3>
-                </div>
-            </div>
-
-            <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-4 transition hover:shadow-md">
-                <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl flex-shrink-0">
-                    <i class="fa-solid fa-clock-rotate-left"></i>
-                </div>
-                <div>
-                    <p class="text-xs text-slate-500 font-semibold">تاريخ آخر حركة</p>
-                    <h3 class="text-base font-bold text-slate-800 mt-0.5 font-mono" id="stat-last-date">--</h3>
-                </div>
-            </div>
+          </div>
         </div>
 
-        <!-- Alert Notification Box -->
-        <div id="alertBox" class="hidden p-4 rounded-xl text-sm font-semibold flex items-center justify-between no-print transition-all duration-300">
-            <div class="flex items-center gap-3">
-                <i id="alertIcon" class="fa-solid text-lg"></i>
-                <span id="alertMessage"></span>
-            </div>
-            <button onclick="dismissAlert()" class="text-slate-400 hover:text-slate-600 text-lg">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
+        <!-- Quick Actions -->
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-start md:justify-end gap-2.5 w-full md:w-auto shrink-0">
+          <button
+            type="button"
+            onclick="window.print()"
+            class="touch-action-btn no-print flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/15 text-white font-semibold text-xs sm:text-sm px-3.5 sm:px-4 py-2.5 rounded-xl transition backdrop-blur-sm cursor-pointer"
+          >
+            <i class="fa-solid fa-print"></i>
+            <span>طباعة الاستمارة</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="exportToCSV()"
+            class="touch-action-btn no-print flex items-center justify-center gap-2 bg-brand-green hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-3.5 sm:px-4 py-2.5 rounded-xl transition shadow-sm cursor-pointer"
+          >
+            <i class="fa-solid fa-file-export"></i>
+            <span>تصدير البيانات</span>
+          </button>
         </div>
 
-        <!-- Layout Grid for Form + Quick QR Card -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <!-- Form Card (2 Columns wide) -->
-            <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden card-shadow">
-                <div class="border-b border-slate-100 bg-slate-50/70 px-6 py-4 flex items-center justify-between">
-                    <h2 class="font-bold text-slate-800 text-lg flex items-center gap-2.5">
-                        <i class="fa-solid fa-pen-to-square text-brand-600"></i>
-                        تسجيل حركة جديدة للسيارة 38/52
-                    </h2>
-                    <span class="text-xs text-slate-400 font-medium no-print">الحقول المتبوعة بـ (<span class="text-red-500">*</span>) إجبارية</span>
-                </div>
-
-                <form id="movementForm" onsubmit="handleFormSubmit(event)" class="p-6 sm:p-8 space-y-6">
-                    <input type="hidden" id="editIndex" value="-1">
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <!-- Driver Name Input -->
-                        <div class="md:col-span-2">
-                            <label for="driverName" class="block text-sm font-bold text-slate-700 mb-2">
-                                اسم السائق / المستلم <span class="text-red-500">*</span>
-                            </label>
-                            <div class="relative">
-                                <span class="absolute inset-y-0 right-0 flex items-center pr-3.5 pointer-events-none text-slate-400">
-                                    <i class="fa-regular fa-user"></i>
-                                </span>
-                                <input type="text" id="driverName" required placeholder="أدخل اسم السائق الرباعي أو اسم المستلم" 
-                                    class="w-full pr-11 pl-4 py-3 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 outline-none transition text-sm text-slate-800 font-medium">
-                            </div>
-                        </div>
-
-                        <!-- Date Input -->
-                        <div>
-                            <label for="tripDate" class="block text-sm font-bold text-slate-700 mb-2">
-                                تاريخ الحركة <span class="text-red-500">*</span>
-                            </label>
-                            <div class="relative">
-                                <span class="absolute inset-y-0 right-0 flex items-center pr-3.5 pointer-events-none text-slate-400">
-                                    <i class="fa-regular fa-calendar-days"></i>
-                                </span>
-                                <input type="date" id="tripDate" required 
-                                    class="w-full pr-11 pl-4 py-3 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 outline-none transition text-sm text-slate-800 font-medium">
-                            </div>
-                        </div>
-
-                        <!-- Time Grid (Out & In) -->
-                        <div class="grid grid-cols-2 gap-4">
-                            <div>
-                                <label for="timeOut" class="block text-sm font-bold text-slate-700 mb-2">
-                                    وقت الخروج <span class="text-red-500">*</span>
-                                </label>
-                                <div class="relative">
-                                    <span class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-slate-400">
-                                        <i class="fa-regular fa-clock"></i>
-                                    </span>
-                                    <input type="time" id="timeOut" required 
-                                        class="w-full pr-9 pl-2 py-3 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 outline-none transition text-sm text-slate-800 font-medium text-center">
-                                </div>
-                            </div>
-
-                            <div>
-                                <label for="timeIn" class="block text-sm font-bold text-slate-700 mb-2">
-                                    وقت العودة <span class="text-red-500">*</span>
-                                </label>
-                                <div class="relative">
-                                    <span class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-slate-400">
-                                        <i class="fa-solid fa-clock-rotate-left"></i>
-                                    </span>
-                                    <input type="time" id="timeIn" required 
-                                        class="w-full pr-9 pl-2 py-3 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 outline-none transition text-sm text-slate-800 font-medium text-center">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Action Buttons -->
-                    <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-3 no-print">
-                        <button type="button" onclick="resetForm()" class="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 font-bold text-sm transition">
-                            إلغاء الحقول
-                        </button>
-                        <button type="submit" id="submitBtn" class="px-7 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm transition flex items-center gap-2 shadow-md shadow-brand-600/20">
-                            <i class="fa-solid fa-floppy-disk"></i>
-                            حفظ بيانات الحركة
-                        </button>
-                    </div>
-                </form>
-            </div>
-
-            <!-- QR Code Sidebar Box -->
-            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 flex flex-col items-center text-center justify-between no-print">
-                <div class="w-full space-y-4">
-                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                        <h3 class="font-bold text-slate-800 text-base flex items-center gap-2">
-                            <i class="fa-solid fa-qrcode text-amber-500"></i>
-                            بار كود الاستمارة
-                        </h3>
-                        <span class="text-[11px] bg-slate-100 text-slate-500 font-semibold px-2 py-0.5 rounded-md">QR Code</span>
-                    </div>
-
-                    <p class="text-xs text-slate-500 leading-relaxed">
-                        يمكنك مسح هذا الباركود عبر الهاتف للانتقال السريع للاستمارة أو فتحها مباشرة.
-                    </p>
-
-                    <!-- QR Display Box -->
-                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col items-center justify-center my-2">
-                        <div id="sideQrCode" class="p-2.5 bg-white rounded-lg shadow-sm border border-slate-100"></div>
-                        <p id="sideQrLabel" class="text-[11px] font-mono text-slate-400 mt-2 truncate w-full px-2" dir="ltr">https://...</p>
-                    </div>
-                </div>
-
-                <div class="w-full space-y-2 mt-4">
-                    <button onclick="openQRModal()" class="w-full py-2.5 bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs rounded-xl transition flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-gear"></i>
-                        تخصيص وتنزيل الباركود
-                    </button>
-                    <button onclick="shareWhatsApp()" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl transition flex items-center justify-center gap-2">
-                        <i class="fa-brands fa-whatsapp text-sm"></i>
-                        مشاركة عبر واتساب
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- History Records Table -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden page-break card-shadow">
-            <div class="p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                    <h2 class="font-bold text-slate-800 text-lg flex items-center gap-2">
-                        <i class="fa-solid fa-list-check text-brand-600"></i>
-                        سجل حركات السيارة 38/52
-                    </h2>
-                    <p class="text-xs text-slate-500 mt-1">عرض السجلات المخزنة للسيارة وإدارتها</p>
-                </div>
-
-                <div class="flex items-center gap-2 no-print">
-                    <div class="relative w-full sm:w-64">
-                        <span class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-slate-400 text-xs">
-                            <i class="fa-solid fa-magnifying-glass"></i>
-                        </span>
-                        <input type="text" id="searchInput" oninput="filterRecords()" placeholder="بحث باسم السائق..." 
-                            class="w-full pr-9 pl-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-brand-500">
-                    </div>
-                </div>
-            </div>
-
-            <!-- Table -->
-            <div class="overflow-x-auto">
-                <table class="w-full text-right text-sm">
-                    <thead class="bg-slate-50 text-slate-600 border-b border-slate-100 font-bold text-xs uppercase tracking-wider">
-                        <tr>
-                            <th class="p-4 text-center w-12">#</th>
-                            <th class="p-4">اسم السائق / المستلم</th>
-                            <th class="p-4 text-center">تاريخ الحركة</th>
-                            <th class="p-4 text-center">وقت الخروج</th>
-                            <th class="p-4 text-center">وقت العودة</th>
-                            <th class="p-4 text-center no-print w-28">الإجراءات</th>
-                        </tr>
-                    </thead>
-                    <tbody id="recordsTableBody" class="divide-y divide-slate-100">
-                        <!-- Dynamic Records HTML Inserted Here -->
-                    </tbody>
-                </table>
-            </div>
-
-            <!-- Empty State -->
-            <div id="emptyState" class="hidden text-center py-12 px-4">
-                <div class="w-16 h-16 bg-slate-100 text-slate-400 rounded-2xl flex items-center justify-center mx-auto mb-3 text-2xl">
-                    <i class="fa-regular fa-folder-open"></i>
-                </div>
-                <h4 class="text-slate-700 font-bold text-base">لا توجد حركات مسجلة حتى الآن</h4>
-                <p class="text-slate-400 text-xs mt-1">قم بتعبئة النموذج أعلاه لتسجيل الحركة الأولى للسيارة رقم 38/52.</p>
-            </div>
-        </div>
-
-        <!-- Printable Approval Footer Section (A4) -->
-        <div class="hidden print-only mt-12 pt-8 border-t border-slate-300">
-            <div class="text-center mb-8">
-                <h3 class="font-bold text-base text-slate-900">اعتماد استمارة حركة السيارة 38/52</h3>
-                <p class="text-xs text-slate-500 mt-1">إعداد: محمد المعمري | تم إنشاء ومراجعة هذه الاستمارة إلكترونياً</p>
-            </div>
-            <div class="grid grid-cols-3 gap-8 text-center text-xs">
-                <div>
-                    <p class="font-bold mb-12 text-slate-800">اسم وتوقيع السائق:</p>
-                    <p class="border-b border-dashed border-slate-400 w-3/4 mx-auto"></p>
-                </div>
-                <div>
-                    <p class="font-bold mb-12 text-slate-800">مسؤول الحركة والسيارات:</p>
-                    <p class="border-b border-dashed border-slate-400 w-3/4 mx-auto"></p>
-                </div>
-                <div>
-                    <p class="font-bold mb-12 text-slate-800">اعتماد مدير الإدارة:</p>
-                    <p class="border-b border-dashed border-slate-400 w-3/4 mx-auto"></p>
-                </div>
-            </div>
-        </div>
-
-    </main>
-
-    <!-- Modal for QR Code Advanced Operations -->
-    <div id="qrModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-6 relative animate-fade-in">
-            <button onclick="closeQRModal()" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 flex items-center justify-center transition">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-
-            <div class="text-center">
-                <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center mx-auto mb-2 text-xl">
-                    <i class="fa-solid fa-qrcode"></i>
-                </div>
-                <h3 class="text-lg font-bold text-slate-800">إدارة باركود السيارة 38/52</h3>
-                <p class="text-xs text-slate-500 mt-1">يمكنك تخصيص الرابط أو النص المضمن بالباركود وتنزيله كصورة</p>
-            </div>
-
-            <!-- Modal QR Display -->
-            <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200/80 flex flex-col items-center justify-center">
-                <div id="modalQrCode" class="p-3 bg-white rounded-xl shadow-sm border border-slate-200"></div>
-                <p id="qrUrlDisplay" class="text-[11px] text-slate-400 font-mono mt-3 break-all text-center max-w-full px-2" dir="ltr"></p>
-            </div>
-
-            <!-- Custom URL Input -->
-            <div class="space-y-2">
-                <label for="targetUrlInput" class="block text-xs font-bold text-slate-700">الرابط / النص المضمن في الباركود:</label>
-                <div class="flex gap-2">
-                    <input type="text" id="targetUrlInput" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 outline-none focus:border-brand-500 dir-ltr font-mono" placeholder="https://...">
-                    <button onclick="updateQRCodeFromInput()" class="px-4 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-bold whitespace-nowrap transition">
-                        تحديث
-                    </button>
-                </div>
-            </div>
-
-            <!-- Action Grid -->
-            <div class="grid grid-cols-3 gap-2 pt-2">
-                <button onclick="downloadQRCode()" class="py-2.5 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-sm">
-                    <i class="fa-solid fa-download"></i>
-                    تنزيل PNG
-                </button>
-                <button onclick="copyFormLink()" class="py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5">
-                    <i class="fa-solid fa-copy"></i>
-                    نسخ الرابط
-                </button>
-                <button onclick="shareWhatsApp()" class="py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-sm">
-                    <i class="fa-brands fa-whatsapp text-sm"></i>
-                    واتساب
-                </button>
-            </div>
-        </div>
+      </div>
     </div>
+  </header>
 
-    <!-- Simple Footer -->
-    <footer class="mt-auto py-6 text-center text-xs text-slate-500 border-t border-slate-200/60 no-print flex flex-col sm:flex-row items-center justify-between max-w-6xl mx-auto w-full px-4 gap-2">
-        <p>نظام استمارة حركة المركبات &copy; 2026 - مخصص للسيارة رقم 38/52</p>
-        <p class="font-bold text-slate-700 bg-slate-200/60 px-3 py-1 rounded-full border border-slate-300/50">
-            <i class="fa-solid fa-pen-nib text-brand-600 ml-1"></i> إعداد: محمد المعمري
-        </p>
-    </footer>
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-7xl desktop-container tablet-container mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-7 space-y-5 sm:space-y-6">
 
-    <!-- JavaScript Application Logic -->
-    <script>
-        const STORAGE_KEY = 'car_movement_38_52_records_v2';
-        let records = [];
-        let sideQrObj = null;
-        let modalQrObj = null;
+    <!-- KPI Summary Cards -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
 
-        window.onload = function() {
-            // Set Default Today's Date in Form
-            const today = new Date().toISOString().split('T')[0];
-            document.getElementById('tripDate').value = today;
+      <!-- Total Trips -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm card-shadow flex items-center justify-between transition hover:shadow-md min-w-0">
+        <div class="flex items-center gap-3.5 sm:gap-4 min-w-0">
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-sky-50 border border-sky-100 text-sky-600 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-route text-lg sm:text-xl"></i>
+          </div>
+          <div class="min-w-0">
+            <p class="text-[11px] sm:text-xs font-medium text-slate-500 truncate">إجمالي الرحلات المسجلة</p>
+            <p id="kpiTotalTrips" class="kpi-value-responsive text-base sm:text-lg font-extrabold text-slate-800 mt-0.5">1</p>
+          </div>
+        </div>
+      </div>
 
-            // Load Saved Data from LocalStorage
-            loadRecords();
+      <!-- Last Driver -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm card-shadow flex items-center justify-between transition hover:shadow-md min-w-0">
+        <div class="flex items-center gap-3.5 sm:gap-4 min-w-0">
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-amber-50 border border-amber-100 text-amber-500 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-user-check text-lg sm:text-xl"></i>
+          </div>
+          <div class="min-w-0">
+            <p class="text-[11px] sm:text-xs font-medium text-slate-500 truncate">آخر سائق للمركبة</p>
+            <p id="kpiLastDriver" class="kpi-value-responsive text-sm sm:text-base font-extrabold text-slate-800 mt-0.5 truncate">محمد</p>
+          </div>
+        </div>
+      </div>
 
-            // Set default URL in QR Modal & Generate Initial QR Codes
-            const currentUrl = window.location.href;
-            document.getElementById('targetUrlInput').value = currentUrl;
-            initQRCodes(currentUrl);
-        };
+      <!-- Last Movement Date -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm card-shadow flex items-center justify-between transition hover:shadow-md min-w-0 sm:col-span-2 lg:col-span-1">
+        <div class="flex items-center gap-3.5 sm:gap-4 min-w-0">
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-clock-rotate-left text-lg sm:text-xl"></i>
+          </div>
+          <div class="min-w-0">
+            <p class="text-[11px] sm:text-xs font-medium text-slate-500 truncate">تاريخ آخر حركة</p>
+            <p id="kpiLastDate" class="kpi-value-responsive text-sm sm:text-base font-extrabold text-slate-800 mt-0.5 tracking-wide" dir="ltr">2026-11-23</p>
+          </div>
+        </div>
+      </div>
 
-        // Initialize QR Codes for Sidebar & Modal
-        function initQRCodes(url) {
-            const sideContainer = document.getElementById('sideQrCode');
-            const modalContainer = document.getElementById('modalQrCode');
-            document.getElementById('sideQrLabel').textContent = url;
-            document.getElementById('qrUrlDisplay').textContent = url;
+    </section>
 
-            sideContainer.innerHTML = '';
-            modalContainer.innerHTML = '';
+    <!-- Movement Entry Form -->
+    <section class="grid grid-cols-1 gap-6 main-grid">
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm card-shadow p-4 sm:p-6 lg:p-7 flex flex-col justify-between min-w-0">
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-8 h-8 rounded-lg bg-sky-50 text-brand-teal flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-pen-to-square"></i>
+              </span>
+              <h2 id="formHeading" class="text-sm sm:text-base font-bold text-slate-800">
+                تسجيل حركة جديدة للسيارة 38/52
+              </h2>
+            </div>
+            <span class="text-[11px] text-slate-400 font-medium">
+              الحقول المتبوعة بـ (<span class="text-rose-500 font-bold">*</span>) إجبارية
+            </span>
+          </div>
 
-            // Generate Sidebar QR Code
-            sideQrObj = new QRCode(sideContainer, {
-                text: url,
-                width: 140,
-                height: 140,
-                colorDark : "#0f172a",
-                colorLight : "#ffffff",
-                correctLevel : QRCode.CorrectLevel.H
-            });
+          <form id="movementForm" onsubmit="handleFormSubmit(event)" class="space-y-4 sm:space-y-5 tablet-form-grid">
+            <input type="hidden" id="editRecordId" value="" />
 
-            // Generate Modal QR Code
-            modalQrObj = new QRCode(modalContainer, {
-                text: url,
-                width: 180,
-                height: 180,
-                colorDark : "#0f172a",
-                colorLight : "#ffffff",
-                correctLevel : QRCode.CorrectLevel.H
-            });
-        }
+            <!-- Driver / Recipient Name -->
+            <div class="tablet-span-full">
+              <label for="driverName" class="block text-xs sm:text-[13px] font-bold text-slate-700 mb-1.5">
+                اسم السائق / المستلم <span class="text-rose-500">*</span>
+              </label>
+              <div class="relative">
+                <span class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 pointer-events-none">
+                  <i class="fa-regular fa-user"></i>
+                </span>
+                <select
+                  id="driverName"
+                  required
+                  onchange="handleDriverSelectChange()"
+                  class="w-full pr-10 pl-8 py-2 bg-slate-50/70 border border-slate-200 rounded-xl text-xs sm:text-[13px] text-slate-800 focus:outline-none focus:bg-white focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/15 transition appearance-none cursor-pointer"
+                >
+                  <option value="" disabled selected>اختر اسم السائق / المستلم...</option>
+                  <option value="صلاح العلوي">صلاح العلوي</option>
+                  <option value="حمود الخليلي">حمود الخليلي</option>
+                  <option value="خالد الريسي">خالد الريسي</option>
+                  <option value="عمر الحاتمي">عمر الحاتمي</option>
+                  <option value="جساس الجساس">جساس الجساس</option>
+                  <option value="احمد الزيدي">احمد الزيدي</option>
+                  <option value="علي المعمري">علي المعمري</option>
+                  <option value="محمد المعمري">محمد المعمري</option>
+                  <option value="سائق آخر">سائق آخر</option>
+                </select>
+                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 pointer-events-none">
+                  <i class="fa-solid fa-chevron-down text-xs"></i>
+                </span>
+              </div>
 
-        // Update QR Code with custom user input
-        function updateQRCodeFromInput() {
-            const urlInput = document.getElementById('targetUrlInput').value.trim() || window.location.href;
-            initQRCodes(urlInput);
-            showAlert('تم تحديث الباركود بنجاح.', 'success');
-        }
+              <!-- Custom Driver Input (shown when "سائق آخر" is selected) -->
+              <div id="customDriverWrapper" class="mt-2.5 hidden">
+                <div class="relative">
+                  <span class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 pointer-events-none">
+                    <i class="fa-solid fa-user-pen text-xs"></i>
+                  </span>
+                  <input
+                    type="text"
+                    id="customDriverName"
+                    placeholder="أدخل اسم السائق / المستلم الآخر"
+                    class="w-full pr-10 pl-4 py-2 bg-slate-50/70 border border-slate-200 rounded-xl text-xs sm:text-[13px] text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/15 transition"
+                  />
+                </div>
+              </div>
+            </div>
 
-        // Download QR Code image as PNG file
-        function downloadQRCode() {
-            const modalContainer = document.getElementById('modalQrCode');
-            const img = modalContainer.querySelector('img');
-            const canvas = modalContainer.querySelector('canvas');
+            <!-- Date, Exit Time, Return Time -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 tablet-span-full">
+              <div class="min-w-0">
+                <label for="movementDate" class="block text-xs sm:text-[13px] font-bold text-slate-700 mb-1.5">
+                  تاريخ الحركة <span class="text-rose-500">*</span>
+                </label>
+                <input
+                  type="date"
+                  id="movementDate"
+                  required
+                  class="w-full px-3.5 py-2 bg-slate-50/70 border border-slate-200 rounded-xl text-xs sm:text-[13px] text-slate-800 focus:outline-none focus:bg-white focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/15 transition"
+                />
+              </div>
 
-            let imageSrc = '';
-            if (img && img.src) {
-                imageSrc = img.src;
-            } else if (canvas) {
-                imageSrc = canvas.toDataURL("image/png");
-            }
+              <div class="min-w-0">
+                <label for="exitTime" class="block text-xs sm:text-[13px] font-bold text-slate-700 mb-1.5">
+                  وقت الخروج <span class="text-rose-500">*</span>
+                </label>
+                <input
+                  type="time"
+                  id="exitTime"
+                  required
+                  class="w-full px-3.5 py-2 bg-slate-50/70 border border-slate-200 rounded-xl text-xs sm:text-[13px] text-slate-800 focus:outline-none focus:bg-white focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/15 transition"
+                />
+              </div>
 
-            if (imageSrc) {
-                const link = document.createElement('a');
-                link.href = imageSrc;
-                link.download = `QR_Car_38_52_${new Date().toISOString().slice(0,10)}.png`;
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                showAlert('جارٍ تنزيل صورة الباركود بصيغة PNG...', 'success');
-            } else {
-                showAlert('تعذر استخراج صورة الباركود.', 'error');
-            }
-        }
+              <div class="min-w-0">
+                <label for="returnTime" class="block text-xs sm:text-[13px] font-bold text-slate-700 mb-1.5">
+                  وقت العودة <span class="text-slate-400 font-normal text-[11px]">(اختياري)</span>
+                </label>
+                <input
+                  type="time"
+                  id="returnTime"
+                  class="w-full px-3.5 py-2 bg-slate-50/70 border border-slate-200 rounded-xl text-xs sm:text-[13px] text-slate-800 focus:outline-none focus:bg-white focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/15 transition"
+                />
+              </div>
+            </div>
 
-        // Copy QR Link to Clipboard
-        function copyFormLink() {
-            const urlInput = document.getElementById('targetUrlInput');
-            const textToCopy = urlInput.value.trim() || window.location.href;
-            
-            // Clipboard copy compatibility fallback
-            if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(textToCopy);
-            } else {
-                urlInput.select();
-                document.execCommand('copy');
-            }
-            showAlert('تم نسخ رابط الاستمارة إلى الحافظة.', 'success');
-        }
+            <!-- Notes -->
+            <div class="tablet-span-full">
+              <label for="notes" class="block text-xs sm:text-[13px] font-bold text-slate-700 mb-1.5">
+                الملاحظات <span class="text-slate-400 font-normal text-[11px]">(اختياري)</span>
+              </label>
+              <div class="relative">
+                <span class="absolute top-3 right-3.5 text-slate-400 pointer-events-none">
+                  <i class="fa-regular fa-clipboard"></i>
+                </span>
+                <textarea
+                  id="notes"
+                  rows="3"
+                  placeholder="أدخل أي ملاحظات إضافية (جهة الذهاب، حالة المركبة، إلخ...)"
+                  class="w-full pr-10 pl-4 py-2 bg-slate-50/70 border border-slate-200 rounded-xl text-xs sm:text-[13px] text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/15 transition resize-none"
+                ></textarea>
+              </div>
+            </div>
 
-        // Share via WhatsApp
-        function shareWhatsApp() {
-            const urlText = document.getElementById('targetUrlInput').value.trim() || window.location.href;
-            const text = `استمارة حركة السيارة رقم 38/52:\n${urlText}`;
-            window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
-        }
+            <!-- Submit & Reset Buttons -->
+            <div class="pt-2 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 no-print tablet-span-full">
+              <button
+                type="submit"
+                id="submitBtn"
+                class="touch-action-btn flex items-center justify-center gap-2 bg-brand-teal hover:bg-brand-dark text-white font-bold text-xs sm:text-[13px] px-5 py-2.5 rounded-xl shadow-sm transition cursor-pointer"
+              >
+                <i class="fa-solid fa-floppy-disk"></i>
+                <span id="submitBtnText">حفظ بيانات الحركة</span>
+              </button>
 
-        // QR Modal Show/Hide Logic
-        function openQRModal() {
-            document.getElementById('qrModal').classList.remove('hidden');
-        }
+              <button
+                type="button"
+                onclick="resetForm()"
+                class="touch-action-btn flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-[13px] px-4 py-2.5 rounded-xl transition cursor-pointer"
+              >
+                <i class="fa-solid fa-rotate-left text-xs"></i>
+                <span>إلغاء الحقول</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
 
-        function closeQRModal() {
-            document.getElementById('qrModal').classList.add('hidden');
-        }
+    <!-- Searchable Movements Table -->
+    <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm card-shadow records-card-print p-4 sm:p-6 lg:p-7 min-w-0">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4 pb-4 mb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-8 h-8 rounded-lg bg-slate-100 text-brand-teal flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-list-ul"></i>
+          </span>
+          <h2 class="text-sm sm:text-base font-bold text-slate-800 truncate">
+            سجل حركات السيارة 38/52
+          </h2>
+          <span id="recordsBadgeCount" class="bg-sky-50 text-brand-teal text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-sky-100 shrink-0">
+            1
+          </span>
+        </div>
 
-        // Form Submit Handler
-        function handleFormSubmit(event) {
-            event.preventDefault();
+        <!-- Search Input -->
+        <div class="relative w-full sm:w-64 md:w-72 no-print shrink-0">
+          <span class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 pointer-events-none">
+            <i class="fa-solid fa-magnifying-glass text-xs"></i>
+          </span>
+          <input
+            type="text"
+            id="searchInput"
+            oninput="renderTable()"
+            placeholder="بحث باسم السائق أو الملاحظات..."
+            class="w-full pr-9 pl-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-700 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/15 transition"
+          />
+        </div>
+      </div>
 
-            const driverName = document.getElementById('driverName').value.trim();
-            const tripDate = document.getElementById('tripDate').value;
-            const timeOut = document.getElementById('timeOut').value;
-            const timeIn = document.getElementById('timeIn').value;
-            const editIndex = parseInt(document.getElementById('editIndex').value);
+      <div class="overflow-x-auto custom-scrollbar w-full">
+        <table class="records-table-responsive w-full min-w-[680px] text-right border-collapse">
+          <thead>
+            <tr class="bg-slate-50/90 text-slate-600 text-xs border-y border-slate-200/80">
+              <th class="py-2.5 px-3 sm:px-4 font-bold w-12 text-center">#</th>
+              <th class="py-2.5 px-3 sm:px-4 font-bold">اسم السائق / المستلم</th>
+              <th class="py-2.5 px-3 sm:px-4 font-bold">تاريخ الحركة</th>
+              <th class="py-2.5 px-3 sm:px-4 font-bold">وقت الخروج</th>
+              <th class="py-2.5 px-3 sm:px-4 font-bold">وقت العودة</th>
+              <th class="py-2.5 px-3 sm:px-4 font-bold">الملاحظات</th>
+              <th class="py-2.5 px-3 sm:px-4 font-bold text-center w-28 no-print">إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="recordsTableBody" class="divide-y divide-slate-100 text-xs text-slate-700"></tbody>
+        </table>
+      </div>
 
-            if (!driverName || !tripDate || !timeOut || !timeIn) {
-                showAlert('يرجى ملء جميع الحقول المطلوبة.', 'error');
-                return;
-            }
+      <div id="emptyState" class="hidden py-10 text-center">
+        <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+          <i class="fa-regular fa-folder-open text-xl"></i>
+        </div>
+        <p class="text-xs sm:text-sm font-bold text-slate-600">لا توجد حركات مطابقة للبحث</p>
+        <p class="text-[11px] text-slate-400 mt-1">يمكنك إضافة حركة جديدة من النموذج أعلاه أو مسح نص البحث.</p>
+      </div>
+    </section>
 
-            const recordData = {
-                driverName,
-                tripDate,
-                timeOut,
-                timeIn
-            };
+  </main>
 
-            if (editIndex === -1) {
-                records.unshift(recordData);
-                showAlert('تم تسجيل حركة السيارة 38/52 بنجاح.', 'success');
-            } else {
-                records[editIndex] = recordData;
-                showAlert('تم تحديث بيانات الحركة بنجاح.', 'success');
-                document.getElementById('editIndex').value = "-1";
-                document.getElementById('submitBtn').innerHTML = '<i class="fa-solid fa-floppy-disk"></i> حفظ بيانات الحركة';
-            }
+  <!-- Footer -->
+  <footer class="w-full max-w-7xl desktop-container tablet-container mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-5 footer-print">
+    <div class="footer-banner header-pattern text-white w-full rounded-2xl px-4 sm:px-6 py-4 sm:py-5 shadow-md border border-white/15">
+      <div class="w-full flex flex-col lg:flex-row items-center justify-between gap-4">
 
-            saveRecords();
-            renderTable();
-            resetForm();
-        }
+        <div class="hidden lg:flex items-center gap-2 text-[11px] text-white/75 w-44 shrink-0">
+          <i class="fa-solid fa-car-side text-brand-accent"></i>
+          <span>المركبة رقم 38/52</span>
+        </div>
 
-        // Render Table & Update Stats
-        function renderTable(filteredRecords = null) {
-            const tbody = document.getElementById('recordsTableBody');
-            const emptyState = document.getElementById('emptyState');
-            const dataToRender = filteredRecords || records;
+        <div class="flex-1 flex flex-col items-center gap-3 sm:gap-3.5 w-full min-w-0">
+          <div class="flex items-center gap-2.5">
+            <span class="h-2 w-2 rounded-full bg-brand-accent"></span>
+            <h2 class="text-xs sm:text-sm font-extrabold text-white tracking-tight">
+              تواصل معنا
+            </h2>
+            <span class="h-2 w-2 rounded-full bg-brand-accent"></span>
+          </div>
 
-            tbody.innerHTML = '';
+          <div class="w-full flex flex-col md:flex-row items-stretch sm:items-center justify-center gap-2.5 sm:gap-4 lg:gap-5">
+            <!-- Phone -->
+            <div class="flex flex-wrap items-center justify-center gap-2 min-w-0">
+              <a
+                href="tel:+96825788989"
+                class="touch-action-btn inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white transition"
+                dir="ltr"
+                title="الاتصال برقم الهاتف"
+              >
+                <span class="w-5 h-5 rounded-md bg-brand-green text-white flex items-center justify-center text-[10px] shrink-0">
+                  <i class="fa-solid fa-phone"></i>
+                </span>
+                <span class="text-xs font-bold tracking-tight text-white">
+                  +96825788989
+                </span>
+              </a>
+              <button
+                type="button"
+                onclick="copyText('+96825788989', 'تم نسخ رقم الهاتف بنجاح')"
+                class="touch-action-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-bold text-white transition cursor-pointer"
+                title="نسخ رقم الهاتف"
+              >
+                <i class="fa-regular fa-copy"></i>
+                <span>نسخ</span>
+              </button>
+            </div>
 
-            if (dataToRender.length === 0) {
-                emptyState.classList.remove('hidden');
-            } else {
-                emptyState.classList.add('hidden');
+            <!-- Email -->
+            <div class="flex flex-wrap items-center justify-center gap-2 min-w-0">
+              <a
+                href="mailto:Mohammed.Al-Maamari@madayn.om"
+                class="touch-action-btn inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white transition max-w-full"
+                dir="ltr"
+                title="إرسال بريد إلكتروني"
+              >
+                <span class="w-5 h-5 rounded-md bg-brand-accent text-slate-900 flex items-center justify-center text-[10px] shrink-0">
+                  <i class="fa-regular fa-envelope"></i>
+                </span>
+                <span class="text-xs font-normal text-white truncate">
+                  Mohammed.Al-Maamari@madayn.om
+                </span>
+              </a>
+              <button
+                type="button"
+                onclick="copyText('Mohammed.Al-Maamari@madayn.om', 'تم نسخ البريد الإلكتروني بنجاح')"
+                class="touch-action-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-bold text-white transition cursor-pointer"
+                title="نسخ البريد الإلكتروني"
+              >
+                <i class="fa-regular fa-copy"></i>
+                <span>نسخ</span>
+              </button>
+            </div>
+          </div>
+        </div>
 
-                dataToRender.forEach((item, index) => {
-                    const tr = document.createElement('tr');
-                    tr.className = "hover:bg-slate-50 transition text-slate-700 font-medium";
-                    tr.innerHTML = `
-                        <td class="p-4 text-center font-bold text-slate-400 text-xs">${records.length - index}</td>
-                        <td class="p-4 font-bold text-slate-800">${escapeHtml(item.driverName)}</td>
-                        <td class="p-4 text-center font-mono text-xs text-slate-600">${item.tripDate}</td>
-                        <td class="p-4 text-center font-mono text-xs text-emerald-700 bg-emerald-50/50 rounded-lg">${formatTime12h(item.timeOut)}</td>
-                        <td class="p-4 text-center font-mono text-xs text-brand-700 bg-sky-50/50 rounded-lg">${formatTime12h(item.timeIn)}</td>
-                        <td class="p-4 text-center no-print">
-                            <div class="flex items-center justify-center gap-1.5">
-                                <button onclick="editRecord(${index})" title="تعديل السجل" class="w-8 h-8 rounded-lg bg-sky-50 text-sky-600 hover:bg-sky-100 transition flex items-center justify-center">
-                                    <i class="fa-solid fa-pen text-xs"></i>
-                                </button>
-                                <button onclick="deleteRecord(${index})" title="حذف السجل" class="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 transition flex items-center justify-center">
-                                    <i class="fa-solid fa-trash-can text-xs"></i>
-                                </button>
-                            </div>
-                        </td>
-                    `;
-                    tbody.appendChild(tr);
-                });
-            }
+        <div class="hidden lg:block w-44 shrink-0"></div>
 
-            updateStats();
-        }
+      </div>
+    </div>
+  </footer>
 
-        // Convert 24h Time format to 12h Format with Arabic AM/PM
-        function formatTime12h(timeStr) {
-            if (!timeStr) return '--';
-            const [hours, minutes] = timeStr.split(':');
-            let h = parseInt(hours, 10);
-            const ampm = h >= 12 ? 'م' : 'ص';
-            h = h % 12;
-            h = h ? h : 12;
-            return `${h}:${minutes} ${ampm}`;
-        }
+  <!-- Delete Confirmation Modal -->
+  <div id="deleteModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-100 text-center">
+      <div class="w-12 h-12 rounded-full bg-rose-50 text-rose-500 flex items-center justify-center mx-auto mb-3">
+        <i class="fa-solid fa-trash-can text-xl"></i>
+      </div>
+      <h3 id="deleteModalTitle" class="text-base font-bold text-slate-800">تأكيد حذف الحركة</h3>
+      <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+        هل أنت متأكد من رغبتك في حذف سجل هذه الحركة؟ لا يمكن التراجع عن هذا الإجراء.
+      </p>
+      <div class="flex items-center justify-center gap-3 mt-5">
+        <button
+          type="button"
+          id="confirmDeleteBtn"
+          class="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl transition cursor-pointer"
+        >
+          نعم، احذف السجل
+        </button>
+        <button
+          type="button"
+          onclick="closeDeleteModal()"
+          class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl transition cursor-pointer"
+        >
+          تراجع
+        </button>
+      </div>
+    </div>
+  </div>
 
-        // Update Dashboard Statistics
-        function updateStats() {
-            document.getElementById('stat-trip-count').textContent = records.length.toLocaleString('ar-EG');
-            
-            if (records.length > 0) {
-                document.getElementById('stat-last-driver').textContent = records[0].driverName;
-                document.getElementById('stat-last-date').textContent = records[0].tripDate;
-            } else {
-                document.getElementById('stat-last-driver').textContent = 'لا يوجد';
-                document.getElementById('stat-last-date').textContent = '--';
-            }
-        }
+  <script>
+    // Storage key for vehicle 38/52 movement records
+    const STORAGE_KEY = 'vehicle_movements_38_52_v1';
 
-        // Edit Record
-        function editRecord(index) {
-            const item = records[index];
-            document.getElementById('driverName').value = item.driverName;
-            document.getElementById('tripDate').value = item.tripDate;
-            document.getElementById('timeOut').value = item.timeOut;
-            document.getElementById('timeIn').value = item.timeIn;
+    // Predefined driver options
+    const PREDEFINED_DRIVERS = [
+      'صلاح العلوي',
+      'حمود الخليلي',
+      'خالد الريسي',
+      'عمر الحاتمي',
+      'جساس الجساس',
+      'احمد الزيدي',
+      'علي المعمري',
+      'محمد المعمري'
+    ];
+// ... existing code ... -->
+    // Handle driver dropdown change to toggle custom name input
+    function handleDriverSelectChange() {
+      const driverSelect = document.getElementById('driverName');
+      const customWrapper = document.getElementById('customDriverWrapper');
+      const customInput = document.getElementById('customDriverName');
 
-            document.getElementById('editIndex').value = index;
-            document.getElementById('submitBtn').innerHTML = '<i class="fa-solid fa-rotate"></i> تحديث السجل';
+      if (driverSelect.value === 'سائق آخر') {
+        customWrapper.classList.remove('hidden');
+        customInput.setAttribute('required', 'required');
+        customInput.focus();
+      } else {
+        customWrapper.classList.add('hidden');
+        customInput.removeAttribute('required');
+        customInput.value = '';
+      }
+    }
 
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+    // Handle adding or updating a movement record
+    function handleFormSubmit(event) {
+      event.preventDefault();
 
-        // Delete Record
-        function deleteRecord(index) {
-            if (confirm('هل أنت تأكد من رغبتك في حذف هذا السجل؟')) {
-                records.splice(index, 1);
-                saveRecords();
-                renderTable();
-                showAlert('تم حذف السجل بنجاح.', 'success');
-            }
-        }
-
-        // Reset Form
-        function resetForm() {
-            document.getElementById('movementForm').reset();
-            document.getElementById('editIndex').value = "-1";
-            document.getElementById('submitBtn').innerHTML = '<i class="fa-solid fa-floppy-disk"></i> حفظ بيانات الحركة';
-            
-            const today = new Date().toISOString().split('T')[0];
-            document.getElementById('tripDate').value = today;
-        }
-
-        // Search Filter by Driver Name
-        function filterRecords() {
-            const query = document.getElementById('searchInput').value.toLowerCase();
-            const filtered = records.filter(r => 
-                r.driverName.toLowerCase().includes(query)
-            );
-            renderTable(filtered);
-        }
-
-        // Export Table Data to CSV Excel File
-        function exportToCSV() {
-            if (records.length === 0) {
-                showAlert('لا توجد بيانات لتصديرها!', 'error');
-                return;
-            }
-
-            let csvContent = "\uFEFF"; // UTF-8 BOM Header for Excel Arabic Support
-            csvContent += "اسم السائق / المستلم,تاريخ الحركة,وقت الخروج,وقت العودة\n";
-
-            records.forEach(r => {
-                const row = [
-                    `"${r.driverName}"`,
-                    `"${r.tripDate}"`,
-                    `"${r.timeOut}"`,
-                    `"${r.timeIn}"`
-                ].join(",");
-                csvContent += row + "\n";
-            });
-
-            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement("a");
-            link.setAttribute("href", url);
-            link.setAttribute("download", `حركة_السيارة_38_52_${new Date().toISOString().slice(0,10)}.csv`);
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-        }
-
-        // Local Storage Utilities
-        function saveRecords() {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-        }
-
-        function loadRecords() {
-            const saved = localStorage.getItem(STORAGE_KEY);
-            if (saved) {
-                try {
-                    records = JSON.parse(saved);
-                } catch(e) {
-                    records = [];
-                }
-            } else {
-                records = [
-                    {
-                        driverName: 'سعيد العامري',
-                        tripDate: new Date().toISOString().split('T')[0],
-                        timeOut: '08:00',
-                        timeIn: '14:30'
-                    }
-                ];
-                saveRecords();
-            }
-            renderTable();
-        }
-
-        // Custom UI Alert Notification
-        function showAlert(msg, type = 'success') {
-            const alertBox = document.getElementById('alertBox');
-            const alertIcon = document.getElementById('alertIcon');
-            const alertMessage = document.getElementById('alertMessage');
-
-            alertMessage.textContent = msg;
-
-            if (type === 'error') {
-                alertBox.className = "p-4 rounded-xl text-sm font-bold flex items-center justify-between no-print bg-rose-50 border border-rose-200 text-rose-700 mb-6";
-                alertIcon.className = "fa-solid fa-circle-exclamation text-rose-500 text-lg";
-            } else {
-                alertBox.className = "p-4 rounded-xl text-sm font-bold flex items-center justify-between no-print bg-emerald-50 border border-emerald-200 text-emerald-700 mb-6";
-                alertIcon.className = "fa-solid fa-circle-check text-emerald-500 text-lg";
-            }
-
-            alertBox.classList.remove('hidden');
-
-            setTimeout(() => {
-                alertBox.classList.add('hidden');
-            }, 4000);
-        }
-
-        function dismissAlert() {
-            document.getElementById('alertBox').classList.add('hidden');
-        }
-
-        function escapeHtml(text) {
-            const div = document.createElement('div');
-            div.textContent = text;
-            return div.innerHTML;
-        }
-    </script>
-</body>
-</html>
+      const editId = document.getElementById('editRecordId').value.trim();
+      const selectedDriver = document.getElementById('driverName').value.trim();
+      const customDriver = document.getElementById('customDriverName').value.trim();
+      const driverName = selectedDriver === 'سائق آخر' ? customDriver : selectedDriver;
+      const movementDate = document.getElementById('movementDate').value;
+// ... existing code ... -->
+      if (PREDEFINED_DRIVERS.includes(record.driverName)) {
+        driverSelect.value = record.driverName;
+        customWrapper.classList.add('hidden');
+        customInput.removeAttribute('required');
+        customInput.value = '';
+      } else {
+        driverSelect.value = 'سائق آخر';
+        customWrapper.classList.remove('hidden');
+        customInput.setAttribute('required', 'required');
+        customInput.value = record.driverName || '';
+      }
+// ... existing code ... -->
