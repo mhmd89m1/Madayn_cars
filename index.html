@@ -1,799 +1,18 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>استمارة حركة السيارة رقم 38/52</title>
-  
-  <!-- خطوط جوجل العربية (Cairo) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  
-  <!-- مكتبة Tailwind CSS للتنسيق المتجاوب -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- مكتبة Font Awesome للأيقونات -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Cairo', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              dark: '#144c6b',
-              teal: '#1b5d82',
-              accent: '#f7c52d',
-              accentHover: '#eab518',
-              green: '#109d58',
-              whatsapp: '#1eb954',
-              bg: '#f5f7fa',
-            }
-          }
-        }
-      }
-    }
-  </script>
-
-  <style>
-    html {
-      box-sizing: border-box;
-      -webkit-text-size-adjust: 100%;
-    }
-
-    *, *::before, *::after {
-      box-sizing: inherit;
-    }
-
-    body {
-      font-family: 'Cairo', sans-serif;
-      background-color: #f5f7fa;
-      color: #1e293b;
-      overflow-x: hidden;
-      width: 100%;
-      max-width: 100vw;
-      font-size: clamp(0.82rem, 0.14vw + 0.78rem, 0.9rem);
-    }
-
-    .header-pattern {
-      background: linear-gradient(135deg, #216b94 0%, #164f70 100%);
-      background-image: 
-        radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
-        linear-gradient(135deg, #216b94 0%, #164f70 100%);
-      background-size: 18px 18px, 100% 100%;
-    }
-
-    input[type="date"],
-    input[type="time"],
-    input[type="text"],
-    select,
-    textarea {
-      min-height: 44px;
-      max-width: 100%;
-    }
-
-    input[type="date"],
-    input[type="time"] {
-      direction: ltr;
-      text-align: right;
-    }
-
-    .custom-scrollbar {
-      -webkit-overflow-scrolling: touch;
-      max-width: 100%;
-    }
-    .custom-scrollbar::-webkit-scrollbar {
-      height: 6px;
-      width: 6px;
-    }
-    .custom-scrollbar::-webkit-scrollbar-track {
-      background: #f1f5f9;
-      border-radius: 8px;
-    }
-    .custom-scrollbar::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 8px;
-    }
-    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
-    }
-
-    @media (max-width: 640px) {
-      .header-title-responsive {
-        font-size: clamp(1rem, 3.8vw, 1.18rem);
-      }
-      .kpi-value-responsive {
-        font-size: clamp(1rem, 3.8vw, 1.2rem);
-      }
-      .touch-action-btn {
-        min-height: 40px;
-      }
-      .records-table-responsive th,
-      .records-table-responsive td {
-        padding: 0.55rem 0.65rem;
-        white-space: nowrap;
-      }
-    }
-
-    @media (min-width: 641px) and (max-width: 1024px) {
-      .tablet-container {
-        max-width: 96vw;
-        padding-left: 1.5rem;
-        padding-right: 1.5rem;
-      }
-      .tablet-form-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1rem;
-      }
-      .tablet-span-full {
-        grid-column: 1 / -1;
-      }
-    }
-
-    @media (min-width: 1025px) {
-      .desktop-container {
-        max-width: 82rem;
-      }
-    }
-
-    @media print {
-      body {
-        background-color: #ffffff !important;
-        padding: 0 !important;
-      }
-      .no-print {
-        display: none !important;
-      }
-      .header-pattern {
-        background: #216b94 !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-      .card-shadow {
-        box-shadow: none !important;
-        border: 1px solid #cbd5e1 !important;
-      }
-      .main-grid {
-        display: block !important;
-      }
-      .records-card-print {
-        margin-top: 20px !important;
-        page-break-inside: avoid;
-      }
-      .footer-print {
-        display: flex !important;
-        margin-top: 18px !important;
-        padding-top: 10px !important;
-        border-top: 1px solid #cbd5e1 !important;
-        color: #ffffff !important;
-      }
-      .footer-print .footer-banner {
-        background: #216b94 !important;
-        color: #ffffff !important;
-        border-color: #216b94 !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-      table {
-        width: 100% !important;
-        border-collapse: collapse !important;
-      }
-      th, td {
-        border: 1px solid #cbd5e1 !important;
-        padding: 8px !important;
-      }
-    }
-  </style>
-</head>
-<body class="min-h-screen flex flex-col">
-
-  <!-- نظام التنبيهات العائمة (Toast Notifications) -->
-  <div id="toastContainer" class="fixed top-5 left-5 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
-
-  <!-- الترويسة العلوية -->
-  <header class="header-pattern text-white shadow-md">
-    <div class="w-full max-w-7xl desktop-container tablet-container mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-5">
-      <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
-        
-        <div class="flex items-start sm:items-center gap-3 sm:gap-4 w-full md:w-auto justify-start min-w-0">
-          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0 shadow-inner">
-            <i class="fa-solid fa-car-side text-brand-accent text-xl sm:text-2xl"></i>
-          </div>
-          <div class="min-w-0 flex-1">
-            <h1 class="header-title-responsive text-xl sm:text-2xl lg:text-[1.65rem] font-extrabold tracking-tight text-white">
-              استمارة حركة السيارة
-            </h1>
-            <div class="flex flex-wrap items-center gap-x-2 gap-y-1.5 mt-1 text-xs sm:text-sm text-slate-200">
-              <span class="shrink-0">رقم المركبة المخصصة:</span>
-              <span class="bg-brand-accent text-slate-900 font-extrabold px-2.5 py-0.5 rounded-full text-xs shadow-sm shrink-0">
-                38/52
-              </span>
-              <span class="text-white/40 select-none hidden sm:inline">|</span>
-              <span class="text-xs sm:text-sm font-bold text-slate-100 tracking-tight">
-                مدينة عبري الصناعية - مدائن
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-start md:justify-end gap-2.5 w-full md:w-auto shrink-0">
-          <button onclick="window.print()" class="touch-action-btn no-print flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/15 text-white font-semibold text-xs sm:text-sm px-3.5 sm:px-4 py-2.5 rounded-xl transition backdrop-blur-sm cursor-pointer">
-            <i class="fa-solid fa-print"></i>
-            <span>طباعة الاستمارة</span>
-          </button>
-
-          <button onclick="exportToCSV()" class="touch-action-btn no-print flex items-center justify-center gap-2 bg-brand-green hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-3.5 sm:px-4 py-2.5 rounded-xl transition shadow-sm cursor-pointer">
-            <i class="fa-solid fa-file-export"></i>
-            <span>تصدير البيانات</span>
-          </button>
-        </div>
-
-      </div>
-    </div>
-  </header>
-
-  <!-- المحتوى الرئيسي -->
-  <main class="flex-1 w-full max-w-7xl desktop-container tablet-container mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-7 space-y-5 sm:space-y-6">
-
-    <!-- بطاقات الإحصائيات الثلاث -->
-    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
-      
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm card-shadow flex items-center justify-between transition hover:shadow-md min-w-0">
-        <div class="flex items-center gap-3.5 sm:gap-4 min-w-0">
-          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-sky-50 border border-sky-100 text-sky-600 flex items-center justify-center shrink-0">
-            <i class="fa-solid fa-route text-lg sm:text-xl"></i>
-          </div>
-          <div class="min-w-0">
-            <p class="text-[11px] sm:text-xs font-medium text-slate-500 truncate">إجمالي الرحلات المسجلة</p>
-            <p id="kpiTotalTrips" class="kpi-value-responsive text-base sm:text-lg font-extrabold text-slate-800 mt-0.5">1</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm card-shadow flex items-center justify-between transition hover:shadow-md min-w-0">
-        <div class="flex items-center gap-3.5 sm:gap-4 min-w-0">
-          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-amber-50 border border-amber-100 text-amber-500 flex items-center justify-center shrink-0">
-            <i class="fa-solid fa-user-check text-lg sm:text-xl"></i>
-          </div>
-          <div class="min-w-0">
-            <p class="text-[11px] sm:text-xs font-medium text-slate-500 truncate">آخر سائق للمركبة</p>
-            <p id="kpiLastDriver" class="kpi-value-responsive text-sm sm:text-base font-extrabold text-slate-800 mt-0.5 truncate">محمد المعمري</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm card-shadow flex items-center justify-between transition hover:shadow-md min-w-0 sm:col-span-2 lg:col-span-1">
-        <div class="flex items-center gap-3.5 sm:gap-4 min-w-0">
-          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
-            <i class="fa-solid fa-clock-rotate-left text-lg sm:text-xl"></i>
-          </div>
-          <div class="min-w-0">
-            <p class="text-[11px] sm:text-xs font-medium text-slate-500 truncate">تاريخ آخر حركة</p>
-            <p id="kpiLastDate" class="kpi-value-responsive text-sm sm:text-base font-extrabold text-slate-800 mt-0.5 tracking-wide" dir="ltr">2026-11-23</p>
-          </div>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- نموذج تسجيل الحركة -->
-    <section class="grid grid-cols-1 gap-6 main-grid">
-      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm card-shadow p-4 sm:p-6 lg:p-7 flex flex-col justify-between min-w-0">
-        <div>
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span class="w-8 h-8 rounded-lg bg-sky-50 text-brand-teal flex items-center justify-center shrink-0">
-                <i class="fa-solid fa-pen-to-square"></i>
-              </span>
-              <h2 id="formHeading" class="text-sm sm:text-base font-bold text-slate-800">
-                تسجيل حركة جديدة للسيارة 38/52
-              </h2>
-            </div>
-            <span class="text-[11px] text-slate-400 font-medium">
-              الحقول المتبوعة بـ (<span class="text-rose-500 font-bold">*</span>) إجبارية
-            </span>
-          </div>
-
-          <form id="movementForm" onsubmit="handleFormSubmit(event)" class="space-y-4 sm:space-y-5 tablet-form-grid">
-            <input type="hidden" id="editRecordId" value="" />
-
-            <!-- الحقل 1: اسم السائق / المستلم (قائمة منسدلة + خيار سائق آخر) -->
-            <div class="tablet-span-full">
-              <label for="driverName" class="block text-xs sm:text-[13px] font-bold text-slate-700 mb-1.5">
-                اسم السائق / المستلم <span class="text-rose-500">*</span>
-              </label>
-              <div class="relative">
-                <span class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 pointer-events-none">
-                  <i class="fa-regular fa-user"></i>
-                </span>
-                <select
-                  id="driverName"
-                  required
-                  class="w-full pr-10 pl-4 py-2 bg-slate-50/70 border border-slate-200 rounded-xl text-xs sm:text-[13px] text-slate-800 focus:outline-none focus:bg-white focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/15 transition"
-                >
-                  <option value="" disabled selected>اختر اسم السائق / المستلم</option>
-                  <option value="صلاح العلوي">صلاح العلوي</option>
-                  <option value="حمود الخليلي">حمود الخليلي</option>
-                  <option value="عمر الحاتمي">عمر الحاتمي</option>
-                  <option value="جساس الجساسي">جساس الجساسي</option>
-                  <option value="علي المعمري">علي المعمري</option>
-                  <option value="احمد الزيدي">احمد الزيدي</option>
-                  <option value="محمد المعمري">محمد المعمري</option>
-                  <option value="سائق آخر">سائق آخر</option>
-                </select>
-              </div>
-
-              <!-- حقل إدخال اسم السائق الآخر (يظهر عند اختيار "سائق آخر") -->
-              <div id="customDriverBox" class="hidden mt-3">
-                <label for="customDriverName" class="block text-xs sm:text-[13px] font-bold text-slate-700 mb-1.5">
-                  اكتب اسم السائق الآخر <span class="text-rose-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  id="customDriverName"
-                  placeholder="أدخل اسم السائق / المستلم"
-                  class="w-full px-4 py-2 bg-slate-50/70 border border-slate-200 rounded-xl text-xs sm:text-[13px] text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/15 transition"
-                />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 tablet-span-full">
-              <div class="min-w-0">
-                <label for="movementDate" class="block text-xs sm:text-[13px] font-bold text-slate-700 mb-1.5">
-                  تاريخ الحركة <span class="text-rose-500">*</span>
-                </label>
-                <input
-                  type="date"
-                  id="movementDate"
-                  required
-                  class="w-full px-3.5 py-2 bg-slate-50/70 border border-slate-200 rounded-xl text-xs sm:text-[13px] text-slate-800 focus:outline-none focus:bg-white focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/15 transition"
-                />
-              </div>
-
-              <div class="min-w-0">
-                <label for="exitTime" class="block text-xs sm:text-[13px] font-bold text-slate-700 mb-1.5">
-                  وقت الخروج <span class="text-rose-500">*</span>
-                </label>
-                <input
-                  type="time"
-                  id="exitTime"
-                  required
-                  class="w-full px-3.5 py-2 bg-slate-50/70 border border-slate-200 rounded-xl text-xs sm:text-[13px] text-slate-800 focus:outline-none focus:bg-white focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/15 transition"
-                />
-              </div>
-
-              <div class="min-w-0">
-                <label for="returnTime" class="block text-xs sm:text-[13px] font-bold text-slate-700 mb-1.5">
-                  وقت العودة <span class="text-slate-400 font-normal text-[11px]">(اختياري)</span>
-                </label>
-                <input
-                  type="time"
-                  id="returnTime"
-                  class="w-full px-3.5 py-2 bg-slate-50/70 border border-slate-200 rounded-xl text-xs sm:text-[13px] text-slate-800 focus:outline-none focus:bg-white focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/15 transition"
-                />
-              </div>
-            </div>
-
-            <div class="tablet-span-full">
-              <label for="notes" class="block text-xs sm:text-[13px] font-bold text-slate-700 mb-1.5">
-                الملاحظات
-              </label>
-              <div class="relative">
-                <span class="absolute top-3 right-3.5 text-slate-400 pointer-events-none">
-                  <i class="fa-regular fa-clipboard"></i>
-                </span>
-                <textarea
-                  id="notes"
-                  rows="3"
-                  placeholder="أدخل أي ملاحظات إضافية (جهة الذهاب، حالة المركبة، كمية الوقود، إلخ...)"
-                  class="w-full pr-10 pl-4 py-2 bg-slate-50/70 border border-slate-200 rounded-xl text-xs sm:text-[13px] text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/15 transition resize-none"
-                ></textarea>
-              </div>
-            </div>
-
-            <div class="pt-2 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 no-print tablet-span-full">
-              <button
-                type="submit"
-                id="submitBtn"
-                class="touch-action-btn flex items-center justify-center gap-2 bg-brand-teal hover:bg-brand-dark text-white font-bold text-xs sm:text-[13px] px-5 py-2 rounded-xl shadow-sm transition cursor-pointer"
-              >
-                <i class="fa-solid fa-floppy-disk"></i>
-                <span id="submitBtnText">حفظ بيانات الحركة</span>
-              </button>
-
-              <button
-                type="button"
-                onclick="resetForm()"
-                class="touch-action-btn flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-[13px] px-4 py-2 rounded-xl transition cursor-pointer"
-              >
-                <i class="fa-solid fa-rotate-left text-xs"></i>
-                <span>إلغاء الحقول</span>
-              </button>
-            </div>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <!-- سجل حركات السيارة 38/52 -->
-    <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm card-shadow records-card-print p-4 sm:p-6 lg:p-7 min-w-0">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4 pb-4 mb-4 border-b border-slate-100">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <span class="w-8 h-8 rounded-lg bg-slate-100 text-brand-teal flex items-center justify-center shrink-0">
-            <i class="fa-solid fa-list-ul"></i>
-          </span>
-          <h2 class="text-sm sm:text-base font-bold text-slate-800 truncate">
-            سجل حركات السيارة 38/52
-          </h2>
-          <span id="recordsBadgeCount" class="bg-sky-50 text-brand-teal text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-sky-100 shrink-0">
-            1
-          </span>
-        </div>
-
-        <div class="relative w-full sm:w-64 md:w-72 no-print shrink-0">
-          <span class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 pointer-events-none">
-            <i class="fa-solid fa-magnifying-glass text-xs"></i>
-          </span>
-          <input
-            type="text"
-            id="searchInput"
-            oninput="renderTable()"
-            placeholder="بحث باسم السائق أو الملاحظات..."
-            class="w-full pr-9 pl-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-700 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/15 transition"
-          />
-        </div>
-      </div>
-
-      <div class="overflow-x-auto custom-scrollbar w-full">
-        <table class="records-table-responsive w-full min-w-[680px] text-right border-collapse">
-          <thead>
-            <tr class="bg-slate-50/90 text-slate-600 text-xs border-y border-slate-200/80">
-              <th class="py-2.5 px-3 sm:px-4 font-bold w-12 text-center">#</th>
-              <th class="py-2.5 px-3 sm:px-4 font-bold">اسم السائق / المستلم</th>
-              <th class="py-2.5 px-3 sm:px-4 font-bold">تاريخ الحركة</th>
-              <th class="py-2.5 px-3 sm:px-4 font-bold">وقت الخروج</th>
-              <th class="py-2.5 px-3 sm:px-4 font-bold">وقت العودة</th>
-              <th class="py-2.5 px-3 sm:px-4 font-bold">الملاحظات</th>
-              <th class="py-2.5 px-3 sm:px-4 font-bold text-center w-28 no-print">إجراءات</th>
-            </tr>
-          </thead>
-          <tbody id="recordsTableBody" class="divide-y divide-slate-100 text-xs text-slate-700"></tbody>
-        </table>
-      </div>
-
-      <div id="emptyState" class="hidden py-10 text-center">
-        <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
-          <i class="fa-regular fa-folder-open text-xl"></i>
-        </div>
-        <p class="text-xs sm:text-sm font-bold text-slate-600">لا توجد حركات مطابقة للبحث</p>
-        <p class="text-[11px] text-slate-400 mt-1">يمكنك إضافة حركة جديدة من النموذج أعلاه أو مسح نص البحث.</p>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- تذييل الصفحة -->
-  <footer class="w-full max-w-7xl desktop-container tablet-container mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-5 footer-print">
-    <div class="footer-banner header-pattern text-white w-full rounded-2xl px-4 sm:px-6 py-4 sm:py-5 shadow-md border border-white/15">
-      <div class="w-full flex flex-col lg:flex-row items-center justify-between gap-4">
-
-        <div class="hidden lg:flex items-center gap-2 text-[11px] text-white/75 w-44 shrink-0">
-          <i class="fa-solid fa-car-side text-brand-accent"></i>
-          <span>المركبة رقم 38/52</span>
-        </div>
-
-        <div class="flex-1 flex flex-col items-center gap-3 sm:gap-3.5 w-full min-w-0">
-          <div class="flex items-center gap-2.5">
-            <span class="h-2 w-2 rounded-full bg-brand-accent"></span>
-            <h2 class="text-xs sm:text-sm font-extrabold text-white tracking-tight">
-              تواصل معنا
-            </h2>
-            <span class="h-2 w-2 rounded-full bg-brand-accent"></span>
-          </div>
-
-          <div class="w-full flex flex-col md:flex-row items-stretch sm:items-center justify-center gap-2.5 sm:gap-4 lg:gap-5">
-            <div class="flex flex-wrap items-center justify-center gap-2 min-w-0">
-              <a
-                href="tel:+96825788989"
-                class="touch-action-btn inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white transition backdrop-blur-xs"
-                dir="ltr"
-                title="الاتصال برقم الهاتف"
-              >
-                <span class="w-5 h-5 rounded-md bg-brand-green text-white flex items-center justify-center text-[10px] shrink-0">
-                  <i class="fa-solid fa-phone"></i>
-                </span>
-                <span class="text-xs font-bold tracking-tight text-white">
-                  +96825788989
-                </span>
-              </a>
-              <button
-                type="button"
-                onclick="copyText('+96825788989', 'تم نسخ رقم الهاتف بنجاح')"
-                class="touch-action-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-bold text-white transition cursor-pointer"
-                title="نسخ رقم الهاتف"
-              >
-                <i class="fa-regular fa-copy"></i>
-                <span>نسخ</span>
-              </button>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-center gap-2 min-w-0">
-              <a
-                href="mailto:Mohammed.Al-Maamari@madayn.om"
-                class="touch-action-btn inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white transition backdrop-blur-xs max-w-full"
-                dir="ltr"
-                title="إرسال بريد إلكتروني"
-              >
-                <span class="w-5 h-5 rounded-md bg-brand-accent text-slate-900 flex items-center justify-center text-[10px] shrink-0">
-                  <i class="fa-regular fa-envelope"></i>
-                </span>
-                <span class="text-xs font-normal text-white truncate">
-                  Mohammed.Al-Maamari@madayn.om
-                </span>
-              </a>
-              <button
-                type="button"
-                onclick="copyText('Mohammed.Al-Maamari@madayn.om', 'تم نسخ البريد الإلكتروني بنجاح')"
-                class="touch-action-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-bold text-white transition cursor-pointer"
-                title="نسخ البريد الإلكتروني"
-              >
-                <i class="fa-regular fa-copy"></i>
-                <span>نسخ</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="hidden lg:block w-44 shrink-0"></div>
-
-      </div>
-    </div>
-  </footer>
-
-  <!-- نافذة تأكيد الحذف -->
-  <div id="deleteModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 no-print">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-100 text-center">
-      <div class="w-12 h-12 rounded-full bg-rose-50 text-rose-500 flex items-center justify-center mx-auto mb-3">
-        <i class="fa-solid fa-trash-can text-xl"></i>
-      </div>
-      <h3 class="text-base font-bold text-slate-800">تأكيد حذف الحركة</h3>
-      <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
-        هل أنت متأكد من رغبتك في حذف سجل هذه الحركة؟ لا يمكن التراجع عن هذا الإجراء.
-      </p>
-      <div class="flex items-center justify-center gap-3 mt-5">
-        <button
-          type="button"
-          id="confirmDeleteBtn"
-          class="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl transition cursor-pointer"
-        >
-          نعم، احذف السجل
-        </button>
-        <button
-          type="button"
-          onclick="closeDeleteModal()"
-          class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl transition cursor-pointer"
-        >
-          تراجع
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- البرمجة والتفاعلات (JavaScript) -->
-  <script>
-    const STORAGE_KEY = 'vehicle_movements_38_52_v1';
-    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxYZaBO4CbvOuguqq5b13jVnUCzLYYuC6T4Y_NViKkMrjuhORAHZbIBmr3D-wm-Fo5Gpg/exec';
-
-    const INITIAL_RECORDS = [
-      {
-        id: 'rec-initial-1',
-        driverName: 'محمد المعمري',
-        movementDate: '2026-11-23',
-        exitTime: '08:00',
-        returnTime: '14:30',
-        notes: 'مهمة عمل رسمية - مسقط'
-      }
-    ];
-
-    let movements = [];
-    let pendingDeleteId = null;
-
-    const driverSelectEl = document.getElementById('driverName');
-    const customDriverBoxEl = document.getElementById('customDriverBox');
-    const customDriverInputEl = document.getElementById('customDriverName');
-
-    // إظهار أو إخفاء حقل اسم السائق الآخر عند تغيير القائمة
-    driverSelectEl.addEventListener('change', () => {
-      if (driverSelectEl.value === 'سائق آخر') {
-        customDriverBoxEl.classList.remove('hidden');
-        customDriverInputEl.required = true;
-      } else {
-        customDriverBoxEl.classList.add('hidden');
-        customDriverInputEl.required = false;
-        customDriverInputEl.value = '';
-      }
-    });
-
-    document.addEventListener('DOMContentLoaded', () => {
-      setDefaultMovementDate();
-      loadMovements();
-      updateDashboard();
-    });
-
-    function setDefaultMovementDate() {
-      const today = new Date();
-      const yyyy = today.getFullYear();
-      const mm = String(today.getMonth() + 1).padStart(2, '0');
-      const dd = String(today.getDate()).padStart(2, '0');
-      const dateInput = document.getElementById('movementDate');
-      if (dateInput && !dateInput.value) {
-        dateInput.value = `${yyyy}-${mm}-${dd}`;
-      }
-    }
-
-    function loadMovements() {
-      try {
-        const stored = localStorage.getItem(STORAGE_KEY);
-        if (stored) {
-          movements = JSON.parse(stored);
-        } else {
-          movements = [...INITIAL_RECORDS];
-          saveMovements();
-        }
-      } catch (e) {
-        movements = [...INITIAL_RECORDS];
-      }
-    }
-
-    function saveMovements() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(movements));
-      } catch (e) {
-        showToast('تعذر الحفظ في ذاكرة المتصفح المحلية', 'error');
-      }
-    }
-
-    async function sendMovementToSheet(record) {
-      try {
-        await fetch(GOOGLE_SCRIPT_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            driverName: record.driverName || '',
-            movementDate: record.movementDate || '',
-            exitTime: record.exitTime || '',
-            returnTime: record.returnTime || '',
-            notes: record.notes || '',
-            submittedAt: new Date().toISOString()
-          })
-        });
-      } catch (err) {
-        console.error('Google Sheet sync error:', err);
-      }
-    }
-
-    function handleFormSubmit(event) {
-      event.preventDefault();
-
-      const editId = document.getElementById('editRecordId').value;
-      const selectedDriver = driverSelectEl.value;
-      const driverName = selectedDriver === 'سائق آخر'
-        ? customDriverInputEl.value.trim()
-        : selectedDriver;
-
-      const movementDate = document.getElementById('movementDate').value;
-      const exitTime = document.getElementById('exitTime').value;
-      const returnTime = document.getElementById('returnTime').value;
-      const notes = document.getElementById('notes').value.trim();
-
-      if (!driverName || !movementDate || !exitTime) {
-        showToast('يرجى تعبئة جميع الحقول الإجبارية', 'error');
-        return;
-      }
-
-      if (editId) {
-        const index = movements.findIndex(m => m.id === editId);
-        if (index !== -1) {
-          movements[index] = {
-            ...movements[index],
-            driverName,
-            movementDate,
-            exitTime,
-            returnTime,
-            notes
-          };
-          saveMovements();
-          sendMovementToSheet(movements[index]);
-          showToast('تم تحديث بيانات الحركة وإرسالها للسجل', 'success');
-        }
-      } else {
-        const newRecord = {
-          id: 'rec-' + Date.now(),
-          driverName,
-          movementDate,
-          exitTime,
-          returnTime,
-          notes
-        };
-        movements.unshift(newRecord);
-        saveMovements();
-        sendMovementToSheet(newRecord);
-        showToast('تم حفظ بيانات الحركة وإرسالها بنجاح', 'success');
-      }
-
-      resetForm();
-      updateDashboard();
-    }
-
-    function editRecord(id) {
-      const record = movements.find(m => m.id === id);
-      if (!record) return;
-
-      document.getElementById('editRecordId').value = record.id;
-
-      // التحقق مما إذا كان اسم السائق موجوداً في القائمة المنسدلة
-      const optionExists = Array.from(driverSelectEl.options).some(opt => opt.value === record.driverName && opt.value !== 'سائق آخر');
-      if (optionExists) {
-        driverSelectEl.value = record.driverName;
-        customDriverBoxEl.classList.add('hidden');
-        customDriverInputEl.required = false;
-        customDriverInputEl.value = '';
-      } else {
-        driverSelectEl.value = 'سائق آخر';
-        customDriverBoxEl.classList.remove('hidden');
-        customDriverInputEl.required = true;
-        customDriverInputEl.value = record.driverName;
-      }
-
-      document.getElementById('movementDate').value = record.movementDate;
-      document.getElementById('exitTime').value = record.exitTime;
-      document.getElementById('returnTime').value = record.returnTime || '';
-      document.getElementById('notes').value = record.notes || '';
+document.getElementById('notes').value = record.notes || '';
 
       document.getElementById('formHeading').textContent = 'تعديل بيانات الحركة';
-      document.getElementById('submitBtnText').textContent = 'تحديث البيانات';
-
+      document.getElementById('submitBtnText').textContent = 'تحديث بيانات الحركة';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-
-    function openDeleteModal(id) {
-      pendingDeleteId = id;
-      const modal = document.getElementById('deleteModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeDeleteModal() {
-      pendingDeleteId = null;
-      const modal = document.getElementById('deleteModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
-      if (pendingDeleteId) {
-        movements = movements.filter(m => m.id !== pendingDeleteId);
-        saveMovements();
-        updateDashboard();
-        showToast('تم حذف السجل بنجاح', 'success');
-        closeDeleteModal();
-      }
-    });
 
     function resetForm() {
       document.getElementById('movementForm').reset();
       document.getElementById('editRecordId').value = '';
+      document.getElementById('formHeading').textContent = 'تسجيل حركة جديدة للسيارة 38/52';
+      document.getElementById('submitBtnText').textContent = 'حفظ بيانات الحركة';
       customDriverBoxEl.classList.add('hidden');
       customDriverInputEl.required = false;
       customDriverInputEl.value = '';
-      document.getElementById('formHeading').textContent = 'تسجيل حركة جديدة للسيارة 38/52';
-      document.getElementById('submitBtnText').textContent = 'حفظ بيانات الحركة';
       setDefaultMovementDate();
     }
 
@@ -846,19 +65,17 @@
         tr.innerHTML = `
           <td class="py-3 px-3 sm:px-4 text-center font-bold text-slate-400">${index + 1}</td>
           <td class="py-3 px-3 sm:px-4 font-bold text-slate-800">${escapeHtml(item.driverName)}</td>
-          <td class="py-3 px-3 sm:px-4 text-slate-600" dir="ltr">${escapeHtml(item.movementDate)}</td>
-          <td class="py-3 px-3 sm:px-4 text-slate-600" dir="ltr">${formatTime(item.exitTime)}</td>
-          <td class="py-3 px-3 sm:px-4 text-slate-600" dir="ltr">${formatTime(item.returnTime)}</td>
-          <td class="py-3 px-3 sm:px-4 text-slate-600 max-w-xs truncate" title="${escapeHtml(item.notes || '')}">
-            ${item.notes ? escapeHtml(item.notes) : '<span class="text-slate-300">—</span>'}
-          </td>
+          <td class="py-3 px-3 sm:px-4 font-medium text-slate-600" dir="ltr">${escapeHtml(item.movementDate)}</td>
+          <td class="py-3 px-3 sm:px-4 font-medium text-slate-600" dir="ltr">${formatTime(item.exitTime)}</td>
+          <td class="py-3 px-3 sm:px-4 font-medium text-slate-600" dir="ltr">${formatTime(item.returnTime)}</td>
+          <td class="py-3 px-3 sm:px-4 text-slate-600 max-w-xs truncate" title="${escapeHtml(item.notes || '')}">${item.notes ? escapeHtml(item.notes) : '<span class="text-slate-400">—</span>'}</td>
           <td class="py-3 px-3 sm:px-4 text-center no-print">
             <div class="flex items-center justify-center gap-1.5">
-              <button onclick="editRecord('${item.id}')" class="w-8 h-8 rounded-lg bg-sky-50 hover:bg-sky-100 text-brand-teal flex items-center justify-center transition cursor-pointer" title="تعديل">
-                <i class="fa-regular fa-pen-to-square text-xs"></i>
+              <button onclick="editRecord('${item.id}')" class="p-1.5 text-sky-600 hover:bg-sky-50 rounded-lg transition cursor-pointer" title="تعديل">
+                <i class="fa-regular fa-pen-to-square"></i>
               </button>
-              <button onclick="openDeleteModal('${item.id}')" class="w-8 h-8 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 flex items-center justify-center transition cursor-pointer" title="حذف">
-                <i class="fa-regular fa-trash-can text-xs"></i>
+              <button onclick="openDeleteModal('${item.id}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg transition cursor-pointer" title="حذف">
+                <i class="fa-regular fa-trash-can"></i>
               </button>
             </div>
           </td>
@@ -866,6 +83,29 @@
         tbody.appendChild(tr);
       });
     }
+
+    function openDeleteModal(id) {
+      pendingDeleteId = id;
+      const modal = document.getElementById('deleteModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDeleteModal() {
+      pendingDeleteId = null;
+      const modal = document.getElementById('deleteModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
+      if (!pendingDeleteId) return;
+      movements = movements.filter(m => m.id !== pendingDeleteId);
+      saveMovements();
+      updateDashboard();
+      closeDeleteModal();
+      showToast('تم حذف سجل الحركة بنجاح', 'success');
+    });
 
     function exportToCSV() {
       if (movements.length === 0) {
@@ -880,36 +120,25 @@
         `"${m.exitTime || ''}"`,
         `"${m.returnTime || ''}"`,
         `"${(m.notes || '').replace(/"/g, '""')}"`
-      ].join(','));
+      ]);
 
-      const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
       const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.setAttribute('download', 'سجل_حركة_السيارة_38_52.csv');
-      document.body.appendChild(link);
+      link.download = `حركة_السيارة_38_52_${new Date().toISOString().split('T')[0]}.csv`;
       link.click();
-      document.body.removeChild(link);
       URL.revokeObjectURL(url);
-
-      showToast('تم تصدير ملف CSV بنجاح', 'success');
+      showToast('تم تصدير البيانات بنجاح', 'success');
     }
 
     function copyText(text, successMsg) {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
+      navigator.clipboard.writeText(text).then(() => {
         showToast(successMsg, 'success');
-      } catch (err) {
-        showToast('تعذر النسخ، يرجى النسخ يدوياً', 'error');
-      }
-      document.body.removeChild(textarea);
+      }).catch(() => {
+        showToast('تعذر النسخ تلقائياً', 'error');
+      });
     }
 
     function formatTime(timeStr) {
