@@ -992,10 +992,10 @@ entries.forEach(([firebaseKey, item], index) => {
     <td>${item.exitTime || ""}</td>
     <td>${item.returnTime || "-"}</td>
     <td>${item.notes || "-"}</td>
-    <td>
-      <button type="button" onclick="editRecord('${safeId}')">تعديل</button>
-      <button type="button" onclick="deleteRecord('${safeId}')">حذف</button>
-    </td>
+    <td style="white-space: nowrap;">
+  <button type="button" onclick="editRecord('${safeId}')" style="margin-left: 6px; padding: 4px 10px; cursor: pointer;">تعديل</button>
+  <button type="button" onclick="deleteRecord('${safeId}')" style="padding: 4px 10px; cursor: pointer;">حذف</button>
+</td>
   `;
   tbody.appendChild(tr);
 });
