@@ -948,5 +948,52 @@
       }, 3000);
     }
   </script>
+  <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getDatabase, ref, push, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAoUVww_bXNNqarYkvak3Gd5-uLWnN00pM",
+    authDomain: "car-movement-23eed.firebaseapp.com",
+    databaseURL: "https://car-movement-23eed-default-rtdb.firebaseio.com",
+    projectId: "car-movement-23eed",
+    storageBucket: "car-movement-23eed.firebasestorage.app",
+    messagingSenderId: "40192022056",
+    appId: "1:40192022056:web:cfe3d232d47807b082471d",
+    measurementId: "G-22L69BLEKC"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+  const movementsRef = ref(db, "movements");
+
+  // حفظ حركة جديدة في قاعدة البيانات
+  window.saveMovementToFirebase = function(record) {
+    return push(movementsRef, record);
+  };
+
+  // قراءة وعرض جميع الحركات لحظياً في جدول الاستمارة
+  onValue(movementsRef, (snapshot) => {
+    const tbody = document.querySelector("table tbody");
+    if (!tbody) return;
+    const data = snapshot.val();
+    tbody.innerHTML = "";
+    if (!data) return;
+
+    const rows = Object.values(data).reverse();
+    rows.forEach((item, index) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${index + 1}</td>
+        <td>${item.driverName || ""}</td>
+        <td>${item.movementDate || ""}</td>
+        <td>${item.exitTime || ""}</td>
+        <td>${item.returnTime || "-"}</td>
+        <td>${item.notes || "-"}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  });
+</script>
 </body>
 </html>
