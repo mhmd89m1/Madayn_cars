@@ -981,19 +981,24 @@
     tbody.innerHTML = "";
     if (!data) return;
 
-    const rows = Object.values(data).reverse();
-    rows.forEach((item, index) => {
-      const tr = document.createElement("tr");
-      tr.innerHTML = `
-        <td>${index + 1}</td>
-        <td>${item.driverName || ""}</td>
-        <td>${item.movementDate || ""}</td>
-        <td>${item.exitTime || ""}</td>
-        <td>${item.returnTime || "-"}</td>
-        <td>${item.notes || "-"}</td>
-      `;
-      tbody.appendChild(tr);
-    });
+   const entries = Object.entries(data).reverse();
+entries.forEach(([firebaseKey, item], index) => {
+  const tr = document.createElement("tr");
+  const safeId = item.id || firebaseKey;
+  tr.innerHTML = `
+    <td>${index + 1}</td>
+    <td>${item.driverName || ""}</td>
+    <td>${item.movementDate || ""}</td>
+    <td>${item.exitTime || ""}</td>
+    <td>${item.returnTime || "-"}</td>
+    <td>${item.notes || "-"}</td>
+    <td>
+      <button type="button" onclick="editRecord('${safeId}')">تعديل</button>
+      <button type="button" onclick="deleteRecord('${safeId}')">حذف</button>
+    </td>
+  `;
+  tbody.appendChild(tr);
+});
   });
 </script>
 </body>
