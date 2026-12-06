@@ -724,6 +724,7 @@
         movements.unshift(newRecord);
         saveMovements();
         sendMovementToSheet(newRecord);
+        if (window.saveMovementToFirebase) window.saveMovementToFirebase(newRecord);
         showToast('تم حفظ بيانات الحركة وإرسالها بنجاح', 'success');
       }
 
