@@ -250,7 +250,7 @@
           </div>
           <div class="min-w-0">
             <p class="text-[11px] sm:text-xs font-medium text-slate-500 truncate">إجمالي الرحلات المسجلة</p>
-            <p id="kpiTotalTrips" class="kpi-value-responsive text-base sm:text-lg font-extrabold text-slate-800 mt-0.5">1</p>
+            <p id="kpiTotalTrips" class="kpi-value-responsive text-base sm:text-lg font-extrabold text-slate-800 mt-0.5">—</p>
           </div>
         </div>
       </div>
@@ -262,7 +262,7 @@
           </div>
           <div class="min-w-0">
             <p class="text-[11px] sm:text-xs font-medium text-slate-500 truncate">آخر سائق للمركبة</p>
-            <p id="kpiLastDriver" class="kpi-value-responsive text-sm sm:text-base font-extrabold text-slate-800 mt-0.5 truncate">محمد المعمري</p>
+            <p id="kpiLastDriver" class="kpi-value-responsive text-sm sm:text-base font-extrabold text-slate-800 mt-0.5 truncate">—</p>
           </div>
         </div>
       </div>
@@ -274,7 +274,7 @@
           </div>
           <div class="min-w-0">
             <p class="text-[11px] sm:text-xs font-medium text-slate-500 truncate">تاريخ آخر حركة</p>
-            <p id="kpiLastDate" class="kpi-value-responsive text-sm sm:text-base font-extrabold text-slate-800 mt-0.5 tracking-wide" dir="ltr">2026-11-23</p>
+            <p id="kpiLastDate" class="kpi-value-responsive text-sm sm:text-base font-extrabold text-slate-800 mt-0.5 tracking-wide" dir="ltr">—</p>
           </div>
         </div>
       </div>
@@ -302,7 +302,7 @@
           <form id="movementForm" onsubmit="handleFormSubmit(event)" class="space-y-4 sm:space-y-5 tablet-form-grid">
             <input type="hidden" id="editRecordId" value="" />
 
-            <!-- الحقل 1: اسم السائق / المستلم (قائمة منسدلة + خيار سائق آخر) -->
+            <!-- الحقل 1: اسم السائق / المستلم -->
             <div class="tablet-span-full">
               <label for="driverName" class="block text-xs sm:text-[13px] font-bold text-slate-700 mb-1.5">
                 اسم السائق / المستلم <span class="text-rose-500">*</span>
@@ -328,7 +328,6 @@
                 </select>
               </div>
 
-              <!-- حقل إدخال اسم السائق الآخر (يظهر عند اختيار "سائق آخر") -->
               <div id="customDriverBox" class="hidden mt-3">
                 <label for="customDriverName" class="block text-xs sm:text-[13px] font-bold text-slate-700 mb-1.5">
                   اكتب اسم السائق الآخر <span class="text-rose-500">*</span>
@@ -431,7 +430,7 @@
             سجل حركات السيارة 38/52
           </h2>
           <span id="recordsBadgeCount" class="bg-sky-50 text-brand-teal text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-sky-100 shrink-0">
-            1
+            0
           </span>
         </div>
 
@@ -462,7 +461,11 @@
               <th class="py-2.5 px-3 sm:px-4 font-bold text-center w-28 no-print">إجراءات</th>
             </tr>
           </thead>
-          <tbody id="recordsTableBody" class="divide-y divide-slate-100 text-xs text-slate-700"></tbody>
+          <tbody id="recordsTableBody" class="divide-y divide-slate-100 text-xs text-slate-700">
+            <tr>
+              <td colspan="7" class="py-8 text-center text-slate-400">جاري تحميل السجلات من قاعدة البيانات...</td>
+            </tr>
+          </tbody>
         </table>
       </div>
 
@@ -586,19 +589,7 @@
 
   <!-- البرمجة والتفاعلات (JavaScript) -->
   <script>
-    const STORAGE_KEY = 'vehicle_movements_38_52_v1';
     const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxPD7TkmHUuGnVDNDgYRat14gk-5EMeJW6kdBipNbVj0A7zCDg3_yzzgWENCFxMPka_/exec';
-
-    const INITIAL_RECORDS = [
-      {
-        id: 'rec-initial-1',
-        driverName: 'محمد المعمري',
-        movementDate: '2026-11-23',
-        exitTime: '08:00',
-        returnTime: '14:30',
-        notes: 'مهمة عمل رسمية - مسقط'
-      }
-    ];
 
     let movements = [];
     let pendingDeleteId = null;
@@ -607,7 +598,6 @@
     const customDriverBoxEl = document.getElementById('customDriverBox');
     const customDriverInputEl = document.getElementById('customDriverName');
 
-    // إظهار أو إخفاء حقل اسم السائق الآخر عند تغيير القائمة
     driverSelectEl.addEventListener('change', () => {
       if (driverSelectEl.value === 'سائق آخر') {
         customDriverBoxEl.classList.remove('hidden');
@@ -621,8 +611,6 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       setDefaultMovementDate();
-      loadMovements();
-      updateDashboard();
     });
 
     function setDefaultMovementDate() {
@@ -636,27 +624,11 @@
       }
     }
 
-    function loadMovements() {
-      try {
-        const stored = localStorage.getItem(STORAGE_KEY);
-        if (stored) {
-          movements = JSON.parse(stored);
-        } else {
-          movements = [...INITIAL_RECORDS];
-          saveMovements();
-        }
-      } catch (e) {
-        movements = [...INITIAL_RECORDS];
-      }
-    }
-
-    function saveMovements() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(movements));
-      } catch (e) {
-        showToast('تعذر الحفظ في ذاكرة المتصفح المحلية', 'error');
-      }
-    }
+    // تُستدعى تلقائياً عند وصول أي تحديث من Firebase
+    window.syncMovementsFromFirebase = function(recordsList) {
+      movements = recordsList;
+      updateDashboard();
+    };
 
     async function sendMovementToSheet(record) {
       try {
@@ -678,10 +650,10 @@
       }
     }
 
-    function handleFormSubmit(event) {
+    async function handleFormSubmit(event) {
       event.preventDefault();
 
-      const editId = document.getElementById('editRecordId').value;
+      const editKey = document.getElementById('editRecordId').value;
       const selectedDriver = driverSelectEl.value;
       const driverName = selectedDriver === 'سائق آخر'
         ? customDriverInputEl.value.trim()
@@ -697,49 +669,51 @@
         return;
       }
 
-      if (editId) {
-        const index = movements.findIndex(m => m.id === editId);
-        if (index !== -1) {
-          movements[index] = {
-            ...movements[index],
-            driverName,
-            movementDate,
-            exitTime,
-            returnTime,
-            notes
-          };
-          saveMovements();
-          sendMovementToSheet(movements[index]);
-          showToast('تم تحديث بيانات الحركة وإرسالها للسجل', 'success');
-        }
-      } else {
-        const newRecord = {
-          id: 'rec-' + Date.now(),
-          driverName,
-          movementDate,
-          exitTime,
-          returnTime,
-          notes
-        };
-        movements.unshift(newRecord);
-        saveMovements();
-        sendMovementToSheet(newRecord);
-        if (window.saveMovementToFirebase) window.saveMovementToFirebase(newRecord);
-        showToast('تم حفظ بيانات الحركة وإرسالها بنجاح', 'success');
-      }
+      const payload = {
+        driverName,
+        movementDate,
+        exitTime,
+        returnTime,
+        notes
+      };
 
-      resetForm();
-      updateDashboard();
+      const submitBtn = document.getElementById('submitBtn');
+      submitBtn.disabled = true;
+
+      try {
+        if (editKey) {
+          if (window.updateMovementInFirebase) {
+            await window.updateMovementInFirebase(editKey, payload);
+          }
+          await sendMovementToSheet(payload);
+          showToast('تم تحديث بيانات الحركة بنجاح', 'success');
+        } else {
+          if (window.saveMovementToFirebase) {
+            await window.saveMovementToFirebase(payload);
+          }
+          await sendMovementToSheet(payload);
+          showToast('تم حفظ بيانات الحركة وإرسالها بنجاح', 'success');
+        }
+
+        resetForm();
+      } catch (err) {
+        console.error('Save error:', err);
+        showToast('حدث خطأ أثناء الحفظ، تحقق من الاتصال', 'error');
+      } finally {
+        submitBtn.disabled = false;
+      }
     }
 
-    function editRecord(id) {
-      const record = movements.find(m => m.id === id);
+    function editRecord(firebaseKey) {
+      const record = movements.find(m => m.firebaseKey === firebaseKey);
       if (!record) return;
 
-      document.getElementById('editRecordId').value = record.id;
+      document.getElementById('editRecordId').value = record.firebaseKey;
 
-      // التحقق مما إذا كان اسم السائق موجوداً في القائمة المنسدلة
-      const optionExists = Array.from(driverSelectEl.options).some(opt => opt.value === record.driverName && opt.value !== 'سائق آخر');
+      const optionExists = Array.from(driverSelectEl.options).some(
+        opt => opt.value === record.driverName && opt.value !== 'سائق آخر'
+      );
+
       if (optionExists) {
         driverSelectEl.value = record.driverName;
         customDriverBoxEl.classList.add('hidden');
@@ -752,8 +726,8 @@
         customDriverInputEl.value = record.driverName;
       }
 
-      document.getElementById('movementDate').value = record.movementDate;
-      document.getElementById('exitTime').value = record.exitTime;
+      document.getElementById('movementDate').value = record.movementDate || '';
+      document.getElementById('exitTime').value = record.exitTime || '';
       document.getElementById('returnTime').value = record.returnTime || '';
       document.getElementById('notes').value = record.notes || '';
 
@@ -763,8 +737,8 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function openDeleteModal(id) {
-      pendingDeleteId = id;
+    function openDeleteModal(firebaseKey) {
+      pendingDeleteId = firebaseKey;
       const modal = document.getElementById('deleteModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -777,13 +751,19 @@
       modal.classList.remove('flex');
     }
 
-    document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
-      if (pendingDeleteId) {
-        movements = movements.filter(m => m.id !== pendingDeleteId);
-        saveMovements();
-        updateDashboard();
+    document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
+      if (!pendingDeleteId) return;
+      const keyToDelete = pendingDeleteId;
+      closeDeleteModal();
+
+      try {
+        if (window.deleteMovementFromFirebase) {
+          await window.deleteMovementFromFirebase(keyToDelete);
+        }
         showToast('تم حذف السجل بنجاح', 'success');
-        closeDeleteModal();
+      } catch (err) {
+        console.error('Delete error:', err);
+        showToast('تعذر حذف السجل، حاول مرة أخرى', 'error');
       }
     });
 
@@ -799,19 +779,13 @@
     }
 
     function updateDashboard() {
-      const sorted = [...movements].sort((a, b) => {
-        const dateCompare = b.movementDate.localeCompare(a.movementDate);
-        if (dateCompare !== 0) return dateCompare;
-        return b.exitTime.localeCompare(a.exitTime);
-      });
-
       const totalCount = movements.length;
       document.getElementById('kpiTotalTrips').textContent = totalCount;
       document.getElementById('recordsBadgeCount').textContent = totalCount;
 
-      if (sorted.length > 0) {
-        document.getElementById('kpiLastDriver').textContent = sorted[0].driverName;
-        document.getElementById('kpiLastDate').textContent = sorted[0].movementDate;
+      if (movements.length > 0) {
+        document.getElementById('kpiLastDriver').textContent = movements[0].driverName || '—';
+        document.getElementById('kpiLastDate').textContent = movements[0].movementDate || '—';
       } else {
         document.getElementById('kpiLastDriver').textContent = '—';
         document.getElementById('kpiLastDate').textContent = '—';
@@ -826,9 +800,9 @@
       const query = document.getElementById('searchInput').value.trim().toLowerCase();
 
       const filtered = movements.filter(item => {
-        const matchDriver = item.driverName.toLowerCase().includes(query);
+        const matchDriver = (item.driverName || '').toLowerCase().includes(query);
         const matchNotes = (item.notes || '').toLowerCase().includes(query);
-        const matchDate = item.movementDate.includes(query);
+        const matchDate = (item.movementDate || '').includes(query);
         return matchDriver || matchNotes || matchDate;
       });
 
@@ -846,8 +820,8 @@
         tr.className = 'hover:bg-slate-50/80 transition';
         tr.innerHTML = `
           <td class="py-3 px-3 sm:px-4 text-center font-bold text-slate-400">${index + 1}</td>
-          <td class="py-3 px-3 sm:px-4 font-bold text-slate-800">${escapeHtml(item.driverName)}</td>
-          <td class="py-3 px-3 sm:px-4 text-slate-600" dir="ltr">${escapeHtml(item.movementDate)}</td>
+          <td class="py-3 px-3 sm:px-4 font-bold text-slate-800">${escapeHtml(item.driverName || '')}</td>
+          <td class="py-3 px-3 sm:px-4 text-slate-600" dir="ltr">${escapeHtml(item.movementDate || '')}</td>
           <td class="py-3 px-3 sm:px-4 text-slate-600" dir="ltr">${formatTime(item.exitTime)}</td>
           <td class="py-3 px-3 sm:px-4 text-slate-600" dir="ltr">${formatTime(item.returnTime)}</td>
           <td class="py-3 px-3 sm:px-4 text-slate-600 max-w-xs truncate" title="${escapeHtml(item.notes || '')}">
@@ -855,10 +829,10 @@
           </td>
           <td class="py-3 px-3 sm:px-4 text-center no-print">
             <div class="flex items-center justify-center gap-1.5">
-              <button onclick="editRecord('${item.id}')" class="w-8 h-8 rounded-lg bg-sky-50 hover:bg-sky-100 text-brand-teal flex items-center justify-center transition cursor-pointer" title="تعديل">
+              <button onclick="editRecord('${item.firebaseKey}')" class="w-8 h-8 rounded-lg bg-sky-50 hover:bg-sky-100 text-brand-teal flex items-center justify-center transition cursor-pointer" title="تعديل">
                 <i class="fa-regular fa-pen-to-square text-xs"></i>
               </button>
-              <button onclick="openDeleteModal('${item.id}')" class="w-8 h-8 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 flex items-center justify-center transition cursor-pointer" title="حذف">
+              <button onclick="openDeleteModal('${item.firebaseKey}')" class="w-8 h-8 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 flex items-center justify-center transition cursor-pointer" title="حذف">
                 <i class="fa-regular fa-trash-can text-xs"></i>
               </button>
             </div>
@@ -949,97 +923,58 @@
       }, 3000);
     }
   </script>
+
+  <!-- المزامنة الفورية مع Firebase Realtime Database -->
   <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import { getDatabase, ref, push, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, push, update, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyAoUVww_bXNNqarYkvak3Gd5-uLWnN00pM",
-    authDomain: "car-movement-23eed.firebaseapp.com",
-    databaseURL: "https://car-movement-23eed-default-rtdb.firebaseio.com",
-    projectId: "car-movement-23eed",
-    storageBucket: "car-movement-23eed.firebasestorage.app",
-    messagingSenderId: "40192022056",
-    appId: "1:40192022056:web:cfe3d232d47807b082471d",
-    measurementId: "G-22L69BLEKC"
-  };
+    const firebaseConfig = {
+      apiKey: "AIzaSyAoUVww_bXNNqarYkvak3Gd5-uLWnN00pM",
+      authDomain: "car-movement-23eed.firebaseapp.com",
+      databaseURL: "https://car-movement-23eed-default-rtdb.firebaseio.com",
+      projectId: "car-movement-23eed",
+      storageBucket: "car-movement-23eed.firebasestorage.app",
+      messagingSenderId: "40192022056",
+      appId: "1:40192022056:web:cfe3d232d47807b082471d",
+      measurementId: "G-22L69BLEKC"
+    };
 
-  const app = initializeApp(firebaseConfig);
-  const db = getDatabase(app);
-  const movementsRef = ref(db, "movements");
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const movementsRef = ref(db, "movements");
 
-  // حفظ حركة جديدة في قاعدة البيانات
-  window.saveMovementToFirebase = function(record) {
-    return push(movementsRef, record);
-  };
+    window.saveMovementToFirebase = function(record) {
+      return push(movementsRef, record);
+    };
 
-  // قراءة وعرض جميع الحركات لحظياً في جدول الاستمارة
-  onValue(movementsRef, (snapshot) => {
-    const tbody = document.querySelector("table tbody");
-    if (!tbody) return;
-    const data = snapshot.val();
-    tbody.innerHTML = "";
-    if (!data) return;
+    window.updateMovementInFirebase = function(firebaseKey, updatedData) {
+      return update(ref(db, `movements/${firebaseKey}`), updatedData);
+    };
 
-   const entries = Object.entries(data).reverse();
-entries.forEach(([firebaseKey, item], index) => {
-  const tr = document.createElement("tr");
-  const safeId = item.id || firebaseKey;
-  tr.innerHTML = `
-    <td>${index + 1}</td>
-    <td>${item.driverName || ""}</td>
-    <td>${item.movementDate || ""}</td>
-    <td>${item.exitTime || ""}</td>
-    <td>${item.returnTime || "-"}</td>
-    <td>${item.notes || "-"}</td>
-   <td style="white-space: nowrap;">
-  <button type="button" title="تعديل" aria-label="تعديل" onclick="editRecord('${firebaseKey}$')" style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: none; border-radius: 8px; background-color: #fef3c7; color: #d97706; cursor: pointer; margin-left: 6px; vertical-align: middle;">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 20h9"></path>
-      <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
-    </svg>
-  </button>
-  <button type="button" title="حذف" aria-label="حذف" onclick="deleteRecord('${firebaseKey}$')" style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: none; border-radius: 8px; background-color: #fee2e2; color: #dc2626; cursor: pointer; vertical-align: middle;">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <polyline points="3 6 5 6 21 6"></polyline>
-      <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
-      <path d="M10 11v6"></path>
-      <path d="M14 11v6"></path>
-      <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
-    </svg>
-  </button>
-</td>
-  `;
-  tbody.appendChild(tr);
-});
-  });
-    window.editRecord = async function(firebaseKey) {
-  const { get, child, update } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js");
-  const snap = await get(child(movementsRef, firebaseKey));
-  if (!snap.exists()) return;
+    window.deleteMovementFromFirebase = function(firebaseKey) {
+      return remove(ref(db, `movements/${firebaseKey}`));
+    };
 
-  const item = snap.val();
-  const driverInput = document.querySelector('[name="driverName"], #driverName');
-  const dateInput = document.querySelector('[name="movementDate"], #movementDate');
-  const exitInput = document.querySelector('[name="exitTime"], #exitTime');
-  const returnInput = document.querySelector('[name="returnTime"], #returnTime');
-  const notesInput = document.querySelector('[name="notes"], #notes');
+    onValue(movementsRef, (snapshot) => {
+      const data = snapshot.val();
+      const list = [];
 
-  if (driverInput) driverInput.value = item.driverName || "";
-  if (dateInput) dateInput.value = item.movementDate || "";
-  if (exitInput) exitInput.value = item.exitTime || "";
-  if (returnInput) returnInput.value = item.returnTime || "";
-  if (notesInput) notesInput.value = item.notes || "";
+      if (data) {
+        Object.entries(data).reverse().forEach(([firebaseKey, item]) => {
+          if (item && typeof item === 'object') {
+            list.push({
+              firebaseKey,
+              ...item
+            });
+          }
+        });
+      }
 
-  window.editingMovementKey = firebaseKey;
-  window.scrollTo({ top: 0, behavior: "smooth" });
-};
-
-window.deleteRecord = async function(firebaseKey) {
-  if (!confirm("هل أنت متأكد من حذف هذه الحركة؟")) return;
-  const { remove } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js");
-  await remove(ref(db, `movements/${firebaseKey}`));
-};
-</script>
+      if (window.syncMovementsFromFirebase) {
+        window.syncMovementsFromFirebase(list);
+      }
+    });
+  </script>
 </body>
 </html>
