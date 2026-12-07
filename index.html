@@ -688,6 +688,7 @@
           await sendMovementToSheet(payload);
           showToast('تم تحديث بيانات الحركة بنجاح', 'success');
         } else {
+      payload.fromMobile = window.innerWidth <= 768;
           if (window.saveMovementToFirebase) {
             await window.saveMovementToFirebase(payload);
           }
@@ -798,12 +799,12 @@
       const tbody = document.getElementById('recordsTableBody');
       const emptyState = document.getElementById('emptyState');
       const query = document.getElementById('searchInput').value.trim().toLowerCase();
-
+const canSeeMobileMovements = localStorage.getItem("myPC_viewHiddenMovements") === "yes";
       const filtered = movements.filter(item => {
         const matchDriver = (item.driverName || '').toLowerCase().includes(query);
         const matchNotes = (item.notes || '').toLowerCase().includes(query);
         const matchDate = (item.movementDate || '').includes(query);
-        return matchDriver || matchNotes || matchDate;
+   if (item.fromMobile && !canSeeMobileMovements) return false;     return matchDriver || matchNotes || matchDate;
       });
 
       tbody.innerHTML = '';
