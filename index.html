@@ -79,6 +79,7 @@
     input[type="date"],
     input[type="time"],
     input[type="text"],
+    input[type="number"],
     select,
     textarea {
       min-height: 44px;
@@ -386,7 +387,34 @@
                 />
               </div>
             </div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+  <div class="min-w-0">
+    <label for="odometerOut" class="block text-xs sm:text-[13px] font-bold text-slate-700 mb-1.5">
+      عداد الكيلومتر (الخروج) <span class="text-rose-500">*</span>
+    </label>
+    <input
+      type="number"
+      id="odometerOut"
+      placeholder="مثال: 125400"
+      required
+      min="0"
+      class="w-full px-3.5 py-2 bg-slate-50/70 border border-slate-200 rounded-xl text-xs sm:text-[13px] text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+    />
+  </div>
 
+  <div class="min-w-0">
+    <label for="odometerIn" class="block text-xs sm:text-[13px] font-bold text-slate-700 mb-1.5">
+      عداد الكيلومتر (العودة) <span class="text-slate-400 font-normal text-[11px]">(اختياري)</span>
+    </label>
+    <input
+      type="number"
+      id="odometerIn"
+      placeholder="مثال: 125450"
+      min="0"
+      class="w-full px-3.5 py-2 bg-slate-50/70 border border-slate-200 rounded-xl text-xs sm:text-[13px] text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+    />
+  </div>
+</div>
             <div class="tablet-span-full">
               <label for="notes" class="block text-xs sm:text-[13px] font-bold text-slate-700 mb-1.5">
                 الملاحظات
@@ -466,13 +494,15 @@
               <th class="py-2.5 px-3 sm:px-4 font-bold">تاريخ الحركة</th>
               <th class="py-2.5 px-3 sm:px-4 font-bold">وقت الخروج</th>
               <th class="py-2.5 px-3 sm:px-4 font-bold">وقت العودة</th>
+              <th class="py-2.5 px-3 sm:px-4 font-bold">عداد الخروج</th>
+              <th class="py-2.5 px-3 sm:px-4 font-bold">عداد العودة</th>
               <th class="py-2.5 px-3 sm:px-4 font-bold">الملاحظات</th>
               <th class="py-2.5 px-3 sm:px-4 font-bold text-center w-28 no-print">إجراءات</th>
             </tr>
           </thead>
           <tbody id="recordsTableBody" class="divide-y divide-slate-100 text-xs text-slate-700">
             <tr>
-              <td colspan="7" class="py-8 text-center text-slate-400">جاري تحميل السجلات من قاعدة البيانات...</td>
+              <td colspan="9" class="py-8 text-center text-slate-400">جاري تحميل السجلات من قاعدة البيانات...</td>
             </tr>
           </tbody>
         </table>
@@ -651,6 +681,8 @@
             exitTime: record.exitTime || '',
             returnTime: record.returnTime || '',
             notes: record.notes || '',
+            odometerOut: record.odometerOut || '',
+            odometerIn: record.odometerIn || '',
             submittedAt: new Date().toISOString()
           })
         });
@@ -671,9 +703,11 @@
       const movementDate = document.getElementById('movementDate').value;
       const exitTime = document.getElementById('exitTime').value;
       const returnTime = document.getElementById('returnTime').value;
+      const odometerOut = document.getElementById('odometerOut').value.trim();
+      const odometerIn = document.getElementById('odometerIn').value.trim();
       const notes = document.getElementById('notes').value.trim();
 
-      if (!driverName || !movementDate || !exitTime) {
+      if (!driverName || !movementDate || !exitTime || !odometerOut) {
         showToast('يرجى تعبئة جميع الحقول الإجبارية', 'error');
         return;
       }
@@ -683,6 +717,8 @@
         movementDate,
         exitTime,
         returnTime,
+        odometerOut,
+        odometerIn,
         notes
       };
 
@@ -739,6 +775,8 @@
       document.getElementById('movementDate').value = record.movementDate || '';
       document.getElementById('exitTime').value = record.exitTime || '';
       document.getElementById('returnTime').value = record.returnTime || '';
+      document.getElementById('odometerOut').value = record.odometerOut || '';
+      document.getElementById('odometerIn').value = record.odometerIn || '';
       document.getElementById('notes').value = record.notes || '';
 
       document.getElementById('formHeading').textContent = 'تعديل بيانات الحركة';
@@ -834,6 +872,8 @@ const canSeeMobileMovements = localStorage.getItem("myPC_viewHiddenMovements") =
           <td class="py-3 px-3 sm:px-4 text-slate-600" dir="ltr">${escapeHtml(item.movementDate || '')}</td>
           <td class="py-3 px-3 sm:px-4 text-slate-600" dir="ltr">${formatTime(item.exitTime)}</td>
           <td class="py-3 px-3 sm:px-4 text-slate-600" dir="ltr">${formatTime(item.returnTime)}</td>
+          <td class="py-3 px-3 sm:px-4 text-slate-600 dir="ltr">${item.odometerOut ? escapeHtml(String(item.odometerOut)) : '<span class="text-slate-300">-</span>'}</td>
+          <td class="py-3 px-3 sm:px-4 text-slate-600 dir="ltr">${item.odometerIn ? escapeHtml(String(item.odometerIn)) : '<span class="text-slate-300">-</span>'}</td>
           <td class="py-3 px-3 sm:px-4 text-slate-600 max-w-xs truncate" title="${escapeHtml(item.notes || '')}">
             ${item.notes ? escapeHtml(item.notes) : '<span class="text-slate-300">—</span>'}
           </td>
