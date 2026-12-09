@@ -851,7 +851,7 @@ const canSeeMobileMovements = localStorage.getItem("myPC_viewHiddenMovements") =
         const matchDriver = (item.driverName || '').toLowerCase().includes(query);
         const matchNotes = (item.notes || '').toLowerCase().includes(query);
         const matchDate = (item.movementDate || '').includes(query);
-   if (item.fromMobile && !canSeeMobileMovements) return false;     return matchDriver || matchNotes || matchDate;
+      return matchDriver || matchNotes || matchDate;
       });
 
       tbody.innerHTML = '';
